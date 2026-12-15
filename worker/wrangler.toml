@@ -1,0 +1,9 @@
+name = "crucero-votos"
+main = "src/index.js"
+account_id = "65b6160a45c3633ce9e6968137c39afd"
+compatibility_date = "2026-11-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "crucero-votos"
+database_id = "38dd50c2-8e90-4006-88d0-e9d3b8aca490"
