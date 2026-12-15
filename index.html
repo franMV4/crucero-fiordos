@@ -256,16 +256,15 @@ p em,li em{font-family:inherit;font-size:1em;font-style:italic;font-weight:500;l
 /* votos del grupo */
 .vote{margin-top:auto;padding-top:14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .vote:empty{display:none}
-.vpill{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:99px;background:var(--bg)}
-.vpill button{width:44px;height:40px;display:grid;place-items:center;border:0;padding:0;background:none;color:var(--mut);border-radius:99px;cursor:pointer;transition:transform .4s var(--spring),color .2s,background .2s}
+.vpill{display:inline-flex;align-items:center;gap:6px}
+.vpill button{display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 14px 0 12px;border:1px solid var(--line);background:var(--bg);color:var(--mut);border-radius:99px;font:600 14px var(--mono);cursor:pointer;transition:transform .4s var(--spring),color .2s,background .2s,border-color .2s}
 .vpill button:hover{color:var(--ink)}
-.vpill button:active{transform:scale(.88);transition-duration:.1s}
+.vpill button:active{transform:scale(.92);transition-duration:.1s}
 .vpill button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
-.vpill svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.vpill [data-v="1"][aria-pressed=true]{color:#fff;background:#1d7550}
-.vpill [data-v="-1"][aria-pressed=true]{color:#fff;background:var(--acc)}
-.vpill b{min-width:30px;text-align:center;font:600 15px var(--mono);color:var(--mut)}
-.vpill b.pos{color:var(--ok)}.vpill b.neg{color:var(--acc)}
+.vpill svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.vpill [data-v="1"][aria-pressed=true]{color:#fff;background:#1d7550;border-color:#1d7550}
+.vpill [data-v="-1"][aria-pressed=true]{color:#fff;background:var(--acc);border-color:var(--acc)}
+.vpill [aria-pressed=true] svg{fill:#ffffff33}
 .caras{display:flex;margin-left:auto;padding-left:6px}
 .cara{display:inline-grid;place-items:center;flex:none;width:26px;height:26px;border-radius:50%;background:var(--c);color:#fff;font:700 11.5px Geist,sans-serif;font-style:normal;margin-left:-5px;box-shadow:0 0 0 2px var(--card)}
 .cara.up{box-shadow:0 0 0 2px var(--card),0 0 0 4px #1d7550}
@@ -668,7 +667,8 @@ document.addEventListener('change',e=>{if(e.target.closest('.chk'))badge()});
 // En el Artifact no hay red hacia fuera: la carga falla y las flechas no aparecen.
 const API=/^(127\.0\.0\.1|localhost)$/.test(location.hostname)?'http://127.0.0.1:8787':'https://crucero-votos.franmunozvillanova.workers.dev';
 const COL=['#2f6fb0','#c4402f','#1d7550','#9b4fb4','#c27c12','#0f8585'];
-const UP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>',DN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+// iconos pulgar de Tabler Icons (MIT)
+const UP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11v8a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3a4 4 0 0 0 4-4V6a2 2 0 0 1 4 0v5h3a2 2 0 0 1 2 2l-1 5a2 3 0 0 1-2 2h-7a3 3 0 0 1-3-3"/></svg>',DN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 13V5a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h3a4 4 0 0 1 4 4v1a2 2 0 0 0 4 0v-5h3a2 2 0 0 0 2-2l-1-5a2 3 0 0 0-2-2h-7a3 3 0 0 0-3 3"/></svg>';
 let VOT=null,YO=null,pend=null;try{YO=localStorage.getItem('crucero-yo')}catch(e){}
 const val=(pid,it)=>{const v=VOT.votos.find(x=>x[0]===pid&&x[1]===it);return v?v[2]:0};
 const nota=it=>VOT.personas.reduce((a,p)=>a+val(p.id,it),0);
@@ -679,9 +679,9 @@ function pintar(){
  document.querySelectorAll('.vgrupo').forEach(g=>{
   const w=g.closest('.w'),vs=[...w.querySelectorAll('.vote')],its=vs.map(v=>v.dataset.item);
   let gana=null,max=0;its.forEach(it=>{const n=nota(it);if(n>max){max=n;gana=it}});
-  vs.forEach(el=>{const it=el.dataset.item,up=VOT.personas.filter(p=>val(p.id,it)===1),dn=VOT.personas.filter(p=>val(p.id,it)===-1),mio=yo?val(yo.id,it):0,n=up.length-dn.length;
+  vs.forEach(el=>{const it=el.dataset.item,up=VOT.personas.filter(p=>val(p.id,it)===1),dn=VOT.personas.filter(p=>val(p.id,it)===-1),mio=yo?val(yo.id,it):0;
    el.closest('.card').classList.toggle('grupo',it===gana);
-   el.innerHTML=`<div class="vpill"><button type="button" data-v="1" aria-pressed="${mio===1}" aria-label="A favor">${UP}</button><b class="${n>0?'pos':n<0?'neg':''}" aria-label="Votos del grupo">${n>0?'+':''}${n}</b><button type="button" data-v="-1" aria-pressed="${mio===-1}" aria-label="En contra">${DN}</button></div>${it===gana?'<span class="vgana">La elige el grupo</span>':''}<span class="caras">${up.map(p=>cara(p,'up')).join('')}${dn.map(p=>cara(p,'dn')).join('')}</span>`});
+   el.innerHTML=`<div class="vpill"><button type="button" data-v="1" aria-pressed="${mio===1}" aria-label="Me gusta, ${up.length}">${UP}<span>${up.length}</span></button><button type="button" data-v="-1" aria-pressed="${mio===-1}" aria-label="No me gusta, ${dn.length}">${DN}<span>${dn.length}</span></button></div>${it===gana?'<span class="vgana">La elige el grupo</span>':''}<span class="caras">${up.map(p=>cara(p,'up')).join('')}${dn.map(p=>cara(p,'dn')).join('')}</span>`});
   const faltan=VOT.personas.filter(p=>!its.some(it=>val(p.id,it)));
   g.innerHTML=`<span>${yo?`Votas como ${cara(yo)}<b>${esc(yo.nombre)}</b><button type="button" class="vcambia">Cambiar</button>`:'<button type="button" class="vcambia">Decid quién sois para votar</button>'}</span><span>${!VOT.personas.length?'':faltan.length?`Faltan por votar: ${faltan.map(p=>esc(p.nombre)).join(', ')}`:'Habéis votado todos'}</span>`;
   g.hidden=false});
