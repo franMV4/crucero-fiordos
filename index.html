@@ -294,13 +294,31 @@ dialog.quien::backdrop{background:#050d0f8c;-webkit-backdrop-filter:blur(4px);ba
 .qerr{color:var(--acc);font-size:13px;margin:8px 0 0}
 .qcerrar{position:absolute;top:12px;right:12px;width:40px;height:40px;border:0;border-radius:50%;background:none;color:var(--mut);font-size:26px;line-height:1;cursor:pointer}
 @media(prefers-reduced-motion:reduce){dialog.quien,.vpill button,.qlist button{transition:none}}
+/* popup por libre */
+button.price{border:0;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:6px;transition:transform .4s var(--spring)}
+button.price::after{content:"";width:14px;height:14px;background:currentColor;opacity:.8;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 11v5M12 8h.01'/%3E%3C/svg%3E") center/contain no-repeat}
+button.price:active{transform:scale(.94);transition-duration:.1s}
+button.price:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#plib h2{font-size:26px;margin-right:40px;line-height:1.15}
+.plprec{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0 18px}
+.plprec div{border:1px solid var(--line);border-radius:14px;padding:10px 14px;background:var(--bg)}
+.plprec span{display:block;font-size:12.5px;color:var(--mut)}
+.plprec strong{display:block;font:650 18px/1.25 Geist,sans-serif;font-variant-numeric:tabular-nums;color:#2f4f8f;margin-top:2px}
+.plprec .li strong{color:#1d7550}
+#plib h3{font-size:15.5px;margin:14px 0 4px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#plib p{margin:0;font-size:15px}
+.plv{font-size:12px;color:#fff;padding:3px 10px;border-radius:99px}
+.plv.si{background:#1d7550}.plv.no{background:var(--acc)}.plv.dep{background:#a86a10}
+.plink{display:flex;justify-content:center;align-items:center;min-height:48px;margin-top:20px;border-radius:12px;background:var(--fj);color:#fff;font-weight:600;text-decoration:none;transition:transform .4s var(--spring)}
+.plink:active{transform:scale(.97);transition-duration:.1s}
+.plnota{color:var(--mut);font-size:12.5px!important;margin-top:10px!important;text-align:center}
 </style>
 </head>
 <body>
 <header class="top"><div class="w"><a class="brand" href="#resumen">Fiordos 2027</a><a class="pill" href="#resumen" data-k="resumen">Resumen</a><div class="dd"><button class="pill ddb" id="ddb" type="button" aria-expanded="false" aria-controls="ddm" aria-haspopup="true"><span id="ddl">Días</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="ddm" id="ddm" hidden></div></div><span class="sep"></span><nav class="tabs" id="tabs" aria-label="Secciones"></nav></div></header>
 <main id="app"><p class="w sec">Cargando la guía…</p></main>
 <footer><div class="w">Notas de elaboración propia a partir de reseñas de TripAdvisor, Cruise Critic, cruiseline.com y foros; no son medias oficiales. Precios por libre de 2025-2026, en 2027 pueden subir algo. Fotos de Wikimedia Commons, créditos en la pestaña Consejos.</div></footer>
-<nav class="bnav" id="bnav" aria-label="Secciones"><span class="bdot" aria-hidden="true"></span><a href="#resumen" data-b="resumen" aria-label="Resumen"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></a><button type="button" data-b="dias" id="bdias" aria-label="Días" aria-expanded="false" aria-controls="bsheet"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button><a href="#preparativos" data-b="preparativos" aria-label="Preparativos y equipaje"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="7.5" width="17" height="12.5" rx="3"/><path d="M9 7.5v-2A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5v2M8.5 11v5.5M15.5 11v5.5"/></svg><i class="bbadge" hidden></i></a><a href="#dinero" data-b="dinero" aria-label="Presupuesto"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 8.7a4 4 0 1 0 0 6.6M7.5 11h5.5M7.5 13.2h5"/></svg></a><a href="#opiniones" data-b="opiniones" aria-label="Opiniones y consejos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5c0 3.9-3.6 7-8 7-1.1 0-2.2-.2-3.1-.6L4.5 19.5l1.3-3.7A6.6 6.6 0 0 1 4 11.5c0-3.9 3.6-7 8-7s8 3.1 8 7z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/></svg></a></nav><div class="ddm bsheet" id="bsheet" hidden></div><dialog class="quien" id="quien" aria-label="Quién eres"></dialog>
+<nav class="bnav" id="bnav" aria-label="Secciones"><span class="bdot" aria-hidden="true"></span><a href="#resumen" data-b="resumen" aria-label="Resumen"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></a><button type="button" data-b="dias" id="bdias" aria-label="Días" aria-expanded="false" aria-controls="bsheet"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button><a href="#preparativos" data-b="preparativos" aria-label="Preparativos y equipaje"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="7.5" width="17" height="12.5" rx="3"/><path d="M9 7.5v-2A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5v2M8.5 11v5.5M15.5 11v5.5"/></svg><i class="bbadge" hidden></i></a><a href="#dinero" data-b="dinero" aria-label="Presupuesto"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 8.7a4 4 0 1 0 0 6.6M7.5 11h5.5M7.5 13.2h5"/></svg></a><a href="#opiniones" data-b="opiniones" aria-label="Opiniones y consejos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5c0 3.9-3.6 7-8 7-1.1 0-2.2-.2-3.1-.6L4.5 19.5l1.3-3.7A6.6 6.6 0 0 1 4 11.5c0-3.9 3.6-7 8-7s8 3.1 8 7z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/></svg></a></nav><div class="ddm bsheet" id="bsheet" hidden></div><dialog class="quien" id="plib" aria-label="Por libre"></dialog><dialog class="quien" id="quien" aria-label="Quién eres"></dialog>
 
 <script>
 {
@@ -586,7 +604,7 @@ function port(k){
  `<section class="sec"><div class="w intro"><div><h2>${p.title}</h2>${p.txt.map(t=>`<p>${t}</p>`).join('')}${p.libre?`<h3>Por libre</h3><ul class="libre">${p.libre.map(l=>`<li>${l}</li>`).join('')}</ul>`:''}${p.risk?`<div class="risk"><b class="${p.risk[0]}">Riesgo ${p.risk[0]}</b><span>${esc(p.risk[1])}</span></div>`:''}</div>
  <aside class="day-card"><h3>Vuestro día</h3><ul class="tl">${p.tl.map(t=>`<li class="${t[2]?'x':''}"><b>${t[0]}</b><span>${esc(t[1])}</span></li>`).join('')}</ul></aside></div></section>`+tipsBlock(k)+
  (p.must?`<section class="sec" style="padding-top:0"><div class="w"><h2>Imprescindibles <em>por libre</em></h2><div class="must">${p.must.map(m=>`<article>${im(m[0],m[1])}<div><span class="tag">Gratis o casi</span><h3>${esc(m[1])}</h3><p>${esc(m[2])}</p></div></article>`).join('')}</div></div></section>`:'')+
- (ex.length?`<section class="sec" style="padding-top:0"><div class="w"><h2>Excursiones de MSC, <em>de mejor a peor</em></h2><p class="lead">Nota sobre 10 según reseñas y lo que cuestan.</p><div class="vgrupo" hidden></div><div class="grid">${ex.map(e=>`<article class="card ${e[0]===best?'pick':''}"><figure>${im(e[2],e[1])}<span class="score ${e[5]>=8?'hi':''}">${e[5]}</span><span class="price">${e[3]} €</span></figure><div class="b"><div class="m"><span>${esc(e[4])}</span><span>${esc(e[0])}</span>${e[0]===best?'<span class="lbl top">La mejor del día</span>':e[5]<=4?'<span class="lbl no">No merece la pena</span>':''}</div><h3>${esc(e[1])}</h3><p>${esc(e[6])}</p><div class="vote" data-item="${e[0]}"></div></div></article>`).join('')}</div>${nextNav(k)}</div></section>`:`<section class="sec" style="padding-top:0"><div class="w">${nextNav(k)}</div></section>`);
+ (ex.length?`<section class="sec" style="padding-top:0"><div class="w"><h2>Excursiones de MSC, <em>de mejor a peor</em></h2><p class="lead">Nota sobre 10 según reseñas y lo que cuestan.</p><div class="vgrupo" hidden></div><div class="grid">${ex.map(e=>`<article class="card ${e[0]===best?'pick':''}"><figure>${im(e[2],e[1])}<span class="score ${e[5]>=8?'hi':''}">${e[5]}</span><button type="button" class="price" data-pl="${e[0]}" aria-label="${e[3]} €; ver precio por libre">${e[3]} €</button></figure><div class="b"><div class="m"><span>${esc(e[4])}</span><span>${esc(e[0])}</span>${e[0]===best?'<span class="lbl top">La mejor del día</span>':e[5]<=4?'<span class="lbl no">No merece la pena</span>':''}</div><h3>${esc(e[1])}</h3><p>${esc(e[6])}</p><div class="vote" data-item="${e[0]}"></div></div></article>`).join('')}</div>${nextNav(k)}</div></section>`:`<section class="sec" style="padding-top:0"><div class="w">${nextNav(k)}</div></section>`);
 }
 function dinero(){
  const mx=426;
@@ -710,6 +728,66 @@ document.addEventListener('submit',async e=>{
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)cargar()});
 setInterval(()=>{if(!document.hidden)cargar()},30000);
 cargar();
+
+// ---- por libre de cada excursión: [precio, enlace, merece (1 sí, 2 depende, 0 no), por qué, da tiempo]
+// Precios aproximados de 2025-2026 a ~11,5 NOK/€. g() = búsqueda en Google Maps cuando no hay web clara.
+const g=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
+const HEL=['No se puede',null,3,'En Hellesylt solo bajan quienes llevan excursión de MSC; los demás siguen en el barco hasta Geiranger.','No: el barco no os deja bajar en Hellesylt.'];
+const LIB={
+ HEL02:HEL,HEL01:HEL,HEL14:HEL,HEL15:HEL,
+ GER01:['50-80 €','https://geirangerfjord.no/bus-tour-to-mt-dalsnibba',1,'El mismo mirador por la mitad. El bus sale del pueblo, junto a la lancha.','Sí: son 2-3 h y tenéis 9 h en Geiranger.'],
+ GER08:['~90 € con guía, ~55 € alquilando','https://www.fjordnorway.com/en/see-and-do/discover-kayaking---geiranger-kayak-center',1,'Con guía os ahorráis unos 30 €; alquilando el kayak a solas, más del doble.','Sí: 2,5 h.'],
+ GER04:['~78 €','https://www.ribgeiranger.no/fjordsafari-eng',1,'La misma lancha por casi la mitad.','Sí: 50 minutos, con salidas cada hora.'],
+ GER09:['~78 €','https://www.ribgeiranger.no/fjordsafari-eng',1,'La RIB normal hace el mismo recorrido por menos de un tercio.','Sí: 50 minutos, con salidas cada hora.'],
+ GERBK2:['45-57 €','https://www.fjordtours.com/en/norway/things-to-do/outdoor-activities/bike-tours/geiranger-biking',1,'Alquiláis la e-bike 4 horas y vais a vuestro aire, sin guía.','Sí: 4 h.'],
+ GERBK3:['41-57 €','https://www.fjordnorway.com/en/see-and-do/e--bike-tour-to-mt-dalsnibba-in-geiranger',1,'Para ciclistas en forma. Ojo: a tope de motor la batería no llega arriba.','Justo: unas 4 h; salid temprano.'],
+ GER05:['~40 €',g('Ørnesvingen Geiranger'),1,'El bus turístico del pueblo para en la Curva del Águila. Mejor aún: el bus a Dalsnibba.','Sí: 1-2 h.'],
+ GER06:['~15 € (entrada)',g('Norsk Fjordsenter Geiranger'),1,'Al Fjordsenter se sube andando por las escaleras de la cascada, gratis; solo pagáis el museo.','Sí: 1,5 h andando.'],
+ GER10:['70-83 €','https://geirangerfjord.no/zipline-via-ferrata-2',1,'El mismo parque por la mitad, con vía ferrata incluida.','Sí: 1,5 h.'],
+ ASD08:['~100 € barco, ~125 € con bus','https://www.fjordnorway.com/en/see-and-do/fjord-cruise-to-hjorundfjord-from-alesund',2,'Os ahorráis 100 € o más, pero si el barco vuelve tarde el crucero no os espera.','Justo: sale a las 9:00 y son 5-6 h; el barco zarpa a las 17:00.'],
+ ASD02:['~15 € en bus','https://www.fjordnorway.com/en/see-and-do/round-trip-to-godoy--alnes-lighthouse',2,'Mucho más barato, pero el bus pasa poco y hay que cuadrar horarios. Aquí MSC compensa.','Sí, mirando antes los horarios del bus FRAM.'],
+ ASD12:['52-74 €','https://fjordnorway.com/en/see-and-do/family-tour-in-alesund-by-kayak',1,'El mismo paseo en kayak por los canales por la mitad.','Sí: 2 h.'],
+ ASD19:['35-50 €','https://www.fjordnorway.com/en/see-and-do/via-ferrata---in-the-middle-of-alesund',1,'Con guía, unos 50 €; sin guía, 35 €. Empieza en el parque del centro.','Sí: 1 h.'],
+ ASD01:['~20 € con bus y entrada',g('Sunnmøre Museum Ålesund'),1,'El centro modernista lo veis gratis andando; el museo, en bus urbano.','Sí: 3 h.'],
+ ASD09:['~30 € con bus y entrada','https://en.atlanterhavsparken.no',1,'Entrada de unos 24 € y bus urbano FRAM. Menos de un tercio.','Sí: 3 h.'],
+ ASD15:['No práctico',g('Muldalsfossen'),0,'Sin coche no se llega: está al fondo de otro fiordo.','No sin coche.'],
+ ASD16:['~10 € en bus',g('Vigra Giske'),2,'Barato en bus, pero hay poco que ver.','Sí: 3 h.'],
+ ASD17:['Gratis o casi',g('Signalen Sula'),1,'Se sube andando; aunque Aksla, en pleno centro, da vistas parecidas.','Sí: 3 h.'],
+ ASDBK1:['~35 € de alquiler',g('bike rental Ålesund'),1,'Alquiláis bici en el centro y hacéis la costa a vuestro aire.','Sí: 4 h.'],
+ ASDBK2:['~35 € de alquiler',g('bike rental Ålesund'),1,'Alquiláis bici en el centro; ojo, a las islas hay cuestas y túneles.','Sí: 4,5 h.'],
+ ASD18:['~65 € o gratis','https://explorealesund.understory.io/experience/c05ffaef749398a1808e631f0a4c4a29',1,'Un tour local cuesta unos 65 €; la estatua de Rolón del parque se ve gratis.','Sí: 2 h.'],
+ ASD20:['No práctico',g('Gudbrandsjuvet'),0,'Sin coche no se llega, y con coche son muchas horas.','No sin coche.'],
+ ASD10:['~10 € en bus',g('Skodje bruer'),0,'Ni con MSC ni por libre: hay poco que ver.','Sí: 2,5 h.'],
+ ASD03:['Gratis',g('Brosundet Ålesund'),1,'El centro modernista se ve andando en una hora.','Sí: 1 h.'],
+ ASD11:['Gratis',g('Fjellstua Aksla Ålesund'),1,'Son los 418 escalones desde el parque.','Sí: 1-1,5 h.'],
+ ASD22:['~28 €','https://www.fjordnorway.com/en/see-and-do/alesund-city-train-sightseeing',1,'El mismo trenecito sale del muelle de cruceros por menos de un tercio.','Sí: 70 minutos.'],
+ FLA06:['60-80 €','https://www.norwaysbest.com/en/flam/things-to-do/fjord-cruise-naeroyfjord',1,'Barco por el Nærøyfjord hasta Gudvangen y bus de vuelta. Os perdéis Stalheim, pero os ahorráis más de 140 €.','Sí: unas 4 h, como en el plan del día.'],
+ FLA20:['55-65 €','https://www.vy.no/en/traffic-and-routes/stations-and-network-maps/the-flam-railway',1,'El mismo tren y el mismo horario. Compradlo pronto: se agota.','Sí: unas 2 h ida y vuelta.'],
+ FLA25:['~140 €','https://en.vikingvalley.no/',1,'Tren (60 €), barco a Gudvangen y entrada a Viking Valley (23 €). Ahorráis unos 140 €.','Sí, si combináis bien barco y bus; mirad horarios.'],
+ FLA04:['55-65 €','https://www.vy.no/en/traffic-and-routes/stations-and-network-maps/the-flam-railway',1,'Lo bueno es el tren, y por libre cuesta la quinta parte.','Sí: unas 2 h.'],
+ FLABK1A:['80-100 €','https://www.norwaysbest.com/en/flam/things-to-do/flam-bike-rental',0,'No: tren de ida y bici de alquiler salen más caros que con MSC.','Sí: 5-6 h.'],
+ FLA02:['~140 € (tour local)','https://www.fjordtours.com/en/norway/things-to-do/sightseeing/flam-borgund-stavechurch-stegastein',0,'Apenas ahorráis, y el bus público solo va una vez al día.','Justo con el bus público.'],
+ FLA27:['~107 €','https://www.fjordtours.com/en/norway/things-to-do/outdoor-activities/water-activities/kayaking/sea-kayak-flam',1,'Unos 50 € menos, y sale del mismo Flåm.','Sí: 3 h.'],
+ FLA08:['~41 €','https://www.fjordtours.com/en/norway/things-to-do/sightseeing/tourist-attractions/eco-friendly-flam-stegastein-scenic-viewpoint',1,'Minibús eléctrico al mirador desde Flåm. Menos de un tercio.','Sí: 1,5 h.'],
+ FLA01:['~120 €','https://www.fjordtours.com/en/norway/things-to-do/sightseeing/tourist-attractions/stalheim-viking-valley-undredal-tour',2,'Ahorráis solo unos 20 €.','Sí: 4 h.'],
+ FLA29:['~15 € (entrada)',g('Otternes bygdetun'),1,'La granja está entre Flåm y Aurland; se llega en bici o en bus.','Sí: 2-3 h.'],
+ FLA14:['60-80 €','https://www.norwaysbest.com/en/flam/things-to-do/fjord-cruise-naeroyfjord',1,'El barco por el Nærøyfjord y el bus de vuelta, por menos de la mitad.','Sí: unas 4 h.'],
+ FLABK2:['~36 € de alquiler','https://www.norwaysbest.com/en/flam/things-to-do/flam-bike-rental',1,'Alquiláis bici en Flåm y vais al Aurlandsfjord por vuestra cuenta.','Sí: 4-5 h.'],
+ FLA26:['~50 €','https://en.vikingvalley.no/',1,'Bus o barco a Gudvangen y la entrada (23 €).','Sí: 3 h.'],
+ KIE25T:['~30 €','https://www.bahn.de/faq/pk/angebot/regionale-angebote/laender-tickets/schleswig-holstein',2,'Os ahorráis 100 €, pero si el tren se retrasa el barco no espera.','Sí, cogiendo la vuelta con 2 h de margen.'],
+ KIE15T:['~30 €','https://www.bahn.de/faq/pk/angebot/regionale-angebote/laender-tickets/schleswig-holstein',0,'No: el billete Schleswig-Holstein llega a Hamburgo, pero la ciudad es grande y con los retrasos de los trenes es mucho riesgo.','Justo: unas 3-4 h en la ciudad.'],
+ KIEBK1:['~15 €','https://www.sprottenflotte.de',1,'Kiel tiene bicis de alquiler por la ciudad, la SprottenFlotte.','Sí.'],
+ KIEBK2:['~25 €','https://www.sprottenflotte.de',1,'Bicis y e-bikes de alquiler por la ciudad, la SprottenFlotte.','Sí.'],
+ KIE20T:['~5 €',g('Kiel Hauptbahnhof'),1,'El centro de Kiel se ve en bus urbano y andando.','Sí.'],
+ COP23D:['~5 € en metro','https://intl.m.dk',2,'Mucho más barato, pero vais cargando con las maletas.','Depende de la hora del vuelo.']
+};
+const EXI={};Object.values(ports).forEach(p=>(p.ex||[]).forEach(e=>EXI[e[0]]=e));
+function plibre(c){
+ const e=EXI[c],l=LIB[c];if(!e||!l)return;const d=document.getElementById('plib'),v=[['No merece','no'],['Sí merece','si'],['Depende','dep'],['No se puede','no']][l[2]];
+ d.innerHTML=`<button type="button" class="qcerrar" aria-label="Cerrar">×</button><h2>${esc(e[1])}</h2><div class="plprec"><div><span>Con el crucero</span><strong>${e[3]} €</strong></div><div class="li"><span>Por libre</span><strong>${esc(l[0])}</strong></div></div><h3>¿Merece la pena por libre? <b class="plv ${v[1]}">${v[0]}</b></h3><p>${esc(l[3])}</p><h3>¿Da tiempo?</h3><p>${esc(l[4])}</p>${l[1]?`<a class="plink" href="${l[1]}" target="_blank" rel="noopener">Dónde cogerla por libre</a>`:''}<p class="plnota">Precios por libre aproximados, de 2025-2026.</p>`;
+ d.showModal()}
+document.addEventListener('click',e=>{const b=e.target.closest('button.price');if(b)plibre(b.dataset.pl);if(e.target.closest('#plib .qcerrar'))document.getElementById('plib').close()});
+document.addEventListener('click',e=>{if(e.target.id==='plib')e.target.close()});
 
 function show(){
  const h=location.hash.slice(1),sub=ALIAS[h],k=sub||(order.includes(h)?h:'resumen');
