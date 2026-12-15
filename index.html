@@ -154,6 +154,8 @@ em{font-family:var(--serif);font-style:italic;font-weight:500}p em{font-size:1.1
 .m3 canvas:active{cursor:grabbing}
 .m3load{position:absolute;inset:0;display:grid;place-items:center;color:#cfe3e4;font:italic 500 22px var(--serif);transition:opacity .6s;pointer-events:none}
 .m3.ok .m3load{opacity:0}
+.m3h{position:absolute;inset:0;display:grid;place-items:center;background:#06121499;color:#fff;font:600 17px Manrope,sans-serif;opacity:0;transition:opacity .25s;pointer-events:none}
+.m3h.on{opacity:1}
 .m3l{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .pin{position:absolute;left:0;top:0;display:flex;align-items:center;gap:9px;text-decoration:none;pointer-events:auto;translate:-6px -50%;will-change:transform}
 .pin[hidden]{display:none}
@@ -306,9 +308,9 @@ const PINS=[['Copenhague','Días 1 y 8',0,'d1'],['Geiranger','Día 3',2,'d3'],['
 const VIEWS=[['Ruta completa',.54,.6,17.5,.74,-.55],['Geiranger',.5*(RUTA.ports[1][1]+RUTA.ports[2][1])+.004,.5*(RUTA.ports[1][2]+RUTA.ports[2][2]),1.35,.5,-1.75],
  ['Ålesund',RUTA.ports[3][1]+.016,RUTA.ports[3][2]+.01,1.9,.55,-2.45],['Flåm',RUTA.ports[4][1],RUTA.ports[4][2]-.012,1.3,.5,Math.PI],
  ['Kiel',RUTA.ports[5][1],RUTA.ports[5][2],3.2,.85,0],['Copenhague',RUTA.ports[0][1],RUTA.ports[0][2],3.2,.85,0]];
-const m3html=()=>`<section class="sec m3s"><div class="w"><h2>La ruta, <em>en relieve</em></h2><p class="lead">El relieve real de Dinamarca y Noruega, con la altura exagerada para que se aprecien las montañas (más de lejos, menos de cerca). Arrastrad para girar, usad la rueda o pellizcad para acercar, o elegid un puerto.</p>
+const m3html=()=>`<section class="sec m3s"><div class="w"><h2>La ruta, <em>en relieve</em></h2><p class="lead">El relieve real de Dinamarca y Noruega, con la altura exagerada para que se aprecien las montañas (más de lejos, menos de cerca). Arrastrad para girar, acercad con Ctrl + rueda, pellizcando o con los botones + y −, o elegid un puerto.</p>
 <div class="m3" id="m3"><canvas role="img" aria-label="Mapa en 3D del recorrido: Copenhague, Hellesylt, Geiranger, Ålesund, Flåm, Kiel y vuelta a Copenhague"></canvas><div class="m3l">${PINS.map(p=>`<a class="pin" href="#${p[3]}"><i></i><span><b>${p[0]}</b>${p[1]}</span></a>`).join('')}</div>
-<div class="m3load">Cargando el relieve…</div><div class="m3z"><button type="button" data-z="-1" aria-label="Acercar">+</button><button type="button" data-z="1" aria-label="Alejar">−</button></div>
+<div class="m3load">Cargando el relieve…</div><div class="m3h" aria-hidden="true">Usad Ctrl + rueda para acercar el mapa</div><div class="m3z"><button type="button" data-z="-1" aria-label="Acercar">+</button><button type="button" data-z="1" aria-label="Alejar">−</button></div>
 <div class="m3v" role="group" aria-label="Ir a">${VIEWS.map((v,i)=>`<button type="button" data-v="${i}" ${i?'':'aria-pressed="true"'}>${v[0]}</button>`).join('')}</div></div>
 <p class="note">Relieve: Terrain Tiles de Mapzen en AWS Open Data (SRTM, GMTED, ETOPO1 y Kartverket, entre otras). La línea es una ruta aproximada por mar; el barco que se mueve sobre ella es orientativo.</p></div></section>`;
 
@@ -397,7 +399,10 @@ function mapa3d(){
   q.x=e.clientX;q.y=e.clientY;clampCam()});
  const up=e=>{ptr.delete(e.pointerId);pinch=0};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
  cv.addEventListener('contextmenu',e=>e.preventDefault());
- cv.addEventListener('wheel',e=>{e.preventDefault();fly=null;cam.d*=Math.exp(e.deltaY*.0012);clampCam()},{passive:false});
+ // la rueda sola desplaza la página; con Ctrl (o el pellizco del panel táctil, que llega con ctrlKey) acerca
+ const hint=box.querySelector('.m3h');let ht;
+ cv.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey){hint.classList.add('on');clearTimeout(ht);ht=setTimeout(()=>hint.classList.remove('on'),1400);return}
+  e.preventDefault();hint.classList.remove('on');fly=null;cam.d*=Math.exp(e.deltaY*.0012);clampCam()},{passive:false});
  box.querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>{fly=null;cam.d*=b.dataset.z>0?1.5:1/1.5;clampCam()});
  box.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>go(+b.dataset.v));
 
