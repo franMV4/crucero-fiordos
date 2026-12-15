@@ -43,7 +43,7 @@ em{font-family:var(--serif);font-style:italic;font-weight:500}p em{font-size:1.1
 .ddm b{display:block;font:600 20px/1.1 var(--serif);color:var(--ink)}
 .ddm span{font-size:13px;color:var(--mut)}
 .ddm em{font-size:12px;color:var(--mut);font-style:normal;font-family:Manrope,sans-serif;text-align:right}
-.ddm .sea{opacity:.7}.ddm .sea i{display:grid;place-items:center;color:#cfe3e4;font:italic 500 13px var(--serif)}
+.ddm .sea{opacity:.85}.ddm .sea i{display:grid;place-items:center;color:#cfe3e4;font:italic 500 13px var(--serif)}
 @media(max-width:760px){.brand{display:none}.top .w{padding:0 12px;gap:6px}.pill{padding:0 13px}.sep{display:none}.ddm{position:fixed;left:12px;right:12px;top:72px;width:auto}}
 @media(prefers-reduced-motion:reduce){.ddm{animation:none}.pill svg{transition:none}}
 .pane{display:none;animation:in .45s ease both}.pane.on{display:block}
@@ -439,7 +439,7 @@ function resumen(){
  return hero('geirangerfjord','22 – 29 de agosto de 2027 · MSC','Fiordos de Noruega','Copenhague, Geiranger, Ålesund, Flåm y Kiel. Haced casi todo por libre y ahorráis unos 500 € por persona sin arriesgaros con el barco. Lo mejor del viaje lo veis gratis desde la cubierta: la entrada en el Geirangerfjord la mañana del día 3.',
   `<div class="figs"><div><strong>765 €</strong>las mejores excursiones con MSC, por persona</div><div><strong>270 €</strong>lo mismo por libre, por persona</div><div class="r"><strong>0 €</strong>tenéis comprado aún</div></div>`)+m3html()+
  `<section class="sec"><div class="w"><h2>El itinerario, <em>día a día</em></h2><p class="lead">Horas oficiales de vuestra reserva. Noruega, Alemania y Dinamarca tienen la misma hora que España. Tocad un día para ver su plan.</p><div class="days">${
-  days.map(d=>`<a class="day" href="#${d.t||'resumen'}">${d.sea?`<figure class="sea">En alta mar</figure>`:`<figure>${im(d.img,d.p)}<span>Día ${d.n}</span></figure>`}<div class="b"><span class="d">${d.f}</span><h3>${esc(d.p)}</h3><span class="h">${esc(d.h)}</span><p>${esc(d.plan)}</p></div></a>`).join('')}</div>${nextNav('resumen')}</div></section>`;
+  days.map(d=>`<a class="day" href="#${d.t||'resumen'}">${d.sea?`<figure><img src="img/navegacion.jpg" alt="El barco navegando en alta mar" loading="lazy"><span>Día ${d.n}</span></figure>`:`<figure>${im(d.img,d.p)}<span>Día ${d.n}</span></figure>`}<div class="b"><span class="d">${d.f}</span><h3>${esc(d.p)}</h3><span class="h">${esc(d.h)}</span><p>${esc(d.plan)}</p></div></a>`).join('')}</div>${nextNav('resumen')}</div></section>`;
 }
 function port(k){
  const p=ports[k];
@@ -509,7 +509,7 @@ const view=k=>k==='opiniones'?opin():k==='preparativos'?prep():k==='equipaje'?pa
 const tabs=document.getElementById('tabs'),app=document.getElementById('app');
 const isDay=k=>k in ports, ddb=document.getElementById('ddb'), ddm=document.getElementById('ddm'), ddl=document.getElementById('ddl');
 tabs.innerHTML=order.filter(k=>k!=='resumen'&&!isDay(k)).map(k=>`<a class="pill" href="#${k}" data-k="${k}">${label[k][1]}</a>`).join('');
-ddm.innerHTML=days.map(d=>d.t?`<a href="#${d.t}" data-k="${d.t}">${im(d.img,d.p)||'<i></i>'}<div><b>${esc(d.p)}</b><span>Día ${d.n} · ${esc(d.f)}</span></div><em>${esc({1:'Sale 18:00',3:'12:00–21:00',8:'Llega 08:00'}[d.n]||d.h)}</em></a>`:`<div class="sea"><i>mar</i><div><b>Navegación</b><span>Día ${d.n} · ${esc(d.f)}</span></div><em></em></div>`).join('');
+ddm.innerHTML=days.map(d=>d.t?`<a href="#${d.t}" data-k="${d.t}">${im(d.img,d.p)||'<i></i>'}<div><b>${esc(d.p)}</b><span>Día ${d.n} · ${esc(d.f)}</span></div><em>${esc({1:'Sale 18:00',3:'12:00–21:00',8:'Llega 08:00'}[d.n]||d.h)}</em></a>`:`<div class="sea"><img src="img/navegacion.jpg" alt=""><div><b>Navegación</b><span>Día ${d.n} · ${esc(d.f)}</span></div><em></em></div>`).join('');
 const dd=open=>{ddm.hidden=!open;ddb.setAttribute('aria-expanded',open);if(open)(ddm.querySelector('a[aria-current]')||ddm.querySelector('a')).focus()};
 ddb.addEventListener('click',()=>dd(ddm.hidden));
 document.addEventListener('click',e=>{if(!ddm.hidden&&!e.target.closest('.dd'))dd(false)});
