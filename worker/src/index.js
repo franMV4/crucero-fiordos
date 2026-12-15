@@ -1,8 +1,9 @@
-// Votos del grupo del crucero: cada uno elige su nombre (por confianza) y vota arriba o abajo cada excursión.
+// Votos del grupo del crucero: cada uno elige su nombre (por confianza) y vota cada excursión.
+// La misma tabla guarda quién se apunta (VA:, valor 1) y las compras del grupo (CO:, 1 me encargo, 2 comprado).
 const CORS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type' };
 const json = (datos, status = 200) => Response.json(datos, { status, headers: CORS });
 const MAX = 6;                       // somos seis
-const ITEM = /^[A-Z0-9]{3,10}$/;     // código de excursión de MSC (GER01, FLA03...)
+const ITEM = /^([A-Z]{2}:)?[A-Z0-9]{3,10}$/; // excursión (GER01), apuntarse (VA:GER01) o compra del grupo (CO:FLAMTREN)
 const UUID = /^[0-9a-f-]{36}$/;
 
 async function estado(env) {
@@ -26,7 +27,7 @@ async function persona(d, env) {
 }
 
 async function voto(d, env) {
-  if (!UUID.test(d.persona) || !ITEM.test(d.item) || ![-1, 0, 1].includes(d.valor)) return json({ error: 'Voto no válido' }, 400);
+  if (!UUID.test(d.persona) || !ITEM.test(d.item) || ![-1, 0, 1, 2].includes(d.valor)) return json({ error: 'Voto no válido' }, 400);
   const r = await env.DB.prepare(
     `INSERT INTO votos (persona, item, valor) SELECT ?1, ?2, ?3 WHERE EXISTS (SELECT 1 FROM personas WHERE id = ?1)
      ON CONFLICT(persona, item) DO UPDATE SET valor = ?3`

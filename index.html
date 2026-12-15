@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Crucero por los fiordos</title>
 <meta name="claude:search" content="Guía de lujo por pestañas para un crucero de 8 días por los fiordos noruegos desde Copenhague: Geiranger, Ålesund, Flåm y Kiel. Cada día tiene su pestaña con foto grande, plan recomendado, horario para volver al barco y todas las excursiones del barco con foto, nota y precio. Incluye opiniones de cruceristas, una lista de preparativos y otra de equipaje con casillas para marcar. Estilo de agencia de viajes de alta gama, con fotografía a pantalla completa y tipografía serif.">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f2a2e"><link rel="apple-touch-icon" href="img/icono.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..700&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
@@ -312,13 +313,45 @@ button.price:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .plink{display:flex;justify-content:center;align-items:center;min-height:48px;margin-top:20px;border-radius:12px;background:var(--fj);color:#fff;font-weight:600;text-decoration:none;transition:transform .4s var(--spring)}
 .plink:active{transform:scale(.97);transition-duration:.1s}
 .plnota{color:var(--mut);font-size:12.5px!important;margin-top:10px!important;text-align:center}
+/* me apunto */
+.vvan{flex-basis:100%;display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--mut)}
+.vapunta{min-height:36px;padding:0 14px;border:1px solid var(--line);border-radius:99px;background:var(--bg);color:var(--ink);font:600 14px Geist,sans-serif;cursor:pointer;flex:none;transition:transform .4s var(--spring)}
+.vapunta[aria-pressed=true]{background:var(--fj);border-color:var(--fj);color:#fff}
+.vapunta:active,.vcompra:active{transform:scale(.95);transition-duration:.1s}
+/* plan del grupo */
+.plan{display:grid;gap:8px;max-width:860px}
+.prow{display:grid;grid-template-columns:120px 1fr auto;gap:16px;align-items:center;padding:14px 18px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);text-decoration:none;transition:transform .4s var(--spring)}
+.prow:active{transform:scale(.98);transition-duration:.1s}
+.pd{font:600 12.5px var(--mono);color:var(--mut)}.pd b{display:block;font:650 17px Geist,sans-serif;color:var(--ink)}
+.pe{font-weight:600}.pe i{color:var(--mut);font-weight:400}
+.pe small,.pp small{display:block;font-weight:400;font-size:13px;color:var(--mut);margin-top:2px}
+.pp{text-align:right;font:600 16px var(--mono);color:#2f4f8f}.pp small{font-family:Geist,sans-serif;color:#1d7550}
+.ptot{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:860px;margin:14px 0 10px}
+.ptot div{border-radius:16px;padding:14px 18px;background:#2f4f8f;color:#fff}.ptot .li{background:#1d7550}
+.ptot span{display:block;font-size:13px;opacity:.85}.ptot strong{font:650 26px Geist,sans-serif;font-variant-numeric:tabular-nums}
+@media(max-width:640px){.prow{grid-template-columns:1fr;gap:4px}.pd b{display:inline;margin-left:6px}.pp{text-align:left}.pp small{display:inline;margin-left:8px}}
+/* compras del grupo */
+.compras{display:grid;gap:8px;max-width:860px}
+.crow{display:flex;justify-content:space-between;align-items:center;gap:12px 20px;flex-wrap:wrap;padding:14px 18px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.crow.s2{border-color:#1d7550}
+.cn b{display:block}.cn small{color:var(--mut);font-size:13.5px}.cn a{color:var(--acc);font-weight:600}
+.cest{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.cst{font-size:13px;font-weight:600;padding:4px 10px;border-radius:99px;background:var(--bg2);color:var(--mut)}
+.s1 .cst{background:#f3e2c4;color:#7a4b06}.s2 .cst{background:#1d7550;color:#fff}
+.vcompra{min-height:40px;padding:0 16px;border:1px solid var(--line);border-radius:99px;background:var(--bg);color:var(--ink);font:600 14px Geist,sans-serif;cursor:pointer;transition:transform .4s var(--spring)}
+/* todos a bordo */
+.bordo{position:fixed;z-index:30;left:50%;translate:-50% 0;top:calc(env(safe-area-inset-top) + 76px);display:grid;justify-items:center;padding:8px 20px 9px;border-radius:18px;background:#0f2a2ef2;color:#fff;box-shadow:0 10px 30px -10px #0a1e2299;text-align:center;line-height:1.25;width:max-content;max-width:calc(100vw - 24px)}
+.bordo span{font-size:13px;opacity:.85}.bordo b{font:650 19px Geist,sans-serif;font-variant-numeric:tabular-nums}.bordo small{font-size:11px;opacity:.7}
+.bordo.ya{background:#b3361ff2}
+.bordo[hidden]{display:none}
+@media(max-width:760px){.bordo{top:calc(env(safe-area-inset-top) + 10px)}}
 </style>
 </head>
 <body>
 <header class="top"><div class="w"><a class="brand" href="#resumen">Fiordos 2027</a><a class="pill" href="#resumen" data-k="resumen">Resumen</a><div class="dd"><button class="pill ddb" id="ddb" type="button" aria-expanded="false" aria-controls="ddm" aria-haspopup="true"><span id="ddl">Días</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="ddm" id="ddm" hidden></div></div><span class="sep"></span><nav class="tabs" id="tabs" aria-label="Secciones"></nav></div></header>
 <main id="app"><p class="w sec">Cargando la guía…</p></main>
 <footer><div class="w">Notas de elaboración propia a partir de reseñas de TripAdvisor, Cruise Critic, cruiseline.com y foros; no son medias oficiales. Precios por libre de 2025-2026, en 2027 pueden subir algo. Fotos de Wikimedia Commons, créditos en la pestaña Consejos.</div></footer>
-<nav class="bnav" id="bnav" aria-label="Secciones"><span class="bdot" aria-hidden="true"></span><a href="#resumen" data-b="resumen" aria-label="Resumen"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></a><button type="button" data-b="dias" id="bdias" aria-label="Días" aria-expanded="false" aria-controls="bsheet"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button><a href="#preparativos" data-b="preparativos" aria-label="Preparativos y equipaje"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="7.5" width="17" height="12.5" rx="3"/><path d="M9 7.5v-2A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5v2M8.5 11v5.5M15.5 11v5.5"/></svg><i class="bbadge" hidden></i></a><a href="#dinero" data-b="dinero" aria-label="Presupuesto"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 8.7a4 4 0 1 0 0 6.6M7.5 11h5.5M7.5 13.2h5"/></svg></a><a href="#opiniones" data-b="opiniones" aria-label="Opiniones y consejos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5c0 3.9-3.6 7-8 7-1.1 0-2.2-.2-3.1-.6L4.5 19.5l1.3-3.7A6.6 6.6 0 0 1 4 11.5c0-3.9 3.6-7 8-7s8 3.1 8 7z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/></svg></a></nav><div class="ddm bsheet" id="bsheet" hidden></div><dialog class="quien" id="plib" aria-label="Por libre"></dialog><dialog class="quien" id="quien" aria-label="Quién eres"></dialog>
+<nav class="bnav" id="bnav" aria-label="Secciones"><span class="bdot" aria-hidden="true"></span><a href="#resumen" data-b="resumen" aria-label="Resumen"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></a><button type="button" data-b="dias" id="bdias" aria-label="Días" aria-expanded="false" aria-controls="bsheet"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button><a href="#preparativos" data-b="preparativos" aria-label="Preparativos y equipaje"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="7.5" width="17" height="12.5" rx="3"/><path d="M9 7.5v-2A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5v2M8.5 11v5.5M15.5 11v5.5"/></svg><i class="bbadge" hidden></i></a><a href="#dinero" data-b="dinero" aria-label="Presupuesto"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 8.7a4 4 0 1 0 0 6.6M7.5 11h5.5M7.5 13.2h5"/></svg></a><a href="#opiniones" data-b="opiniones" aria-label="Opiniones y consejos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5c0 3.9-3.6 7-8 7-1.1 0-2.2-.2-3.1-.6L4.5 19.5l1.3-3.7A6.6 6.6 0 0 1 4 11.5c0-3.9 3.6-7 8-7s8 3.1 8 7z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/></svg></a></nav><div class="ddm bsheet" id="bsheet" hidden></div><div class="bordo" id="bordo" role="status" hidden></div><dialog class="quien" id="plib" aria-label="Por libre"></dialog><dialog class="quien" id="quien" aria-label="Quién eres"></dialog>
 
 <script>
 {
@@ -592,7 +625,7 @@ function mapa3d(){
 
 function resumen(){
  return hero('geirangerfjord','22 – 29 de agosto de 2027 · MSC','Fiordos de Noruega','Copenhague, Geiranger, Ålesund, Flåm y Kiel. Haced casi todo por libre y ahorráis unos 500 € por persona sin arriesgaros con el barco. Lo mejor del viaje lo veis gratis desde la cubierta: la entrada en el Geirangerfjord la mañana del día 3.',
-  `<div class="figs"><div><strong>765 €</strong>las mejores excursiones con MSC, por persona</div><div><strong>270 €</strong>lo mismo por libre, por persona</div><div class="r"><strong>0 €</strong>tenéis comprado aún</div></div>`)+m3html()+
+  `<div class="figs"><div><strong>765 €</strong>las mejores excursiones con MSC, por persona</div><div><strong>270 €</strong>lo mismo por libre, por persona</div><div class="r"><strong>0 €</strong>tenéis comprado aún</div></div>`)+'<section class="sec" id="plan" hidden><div class="w"><h2>El plan <em>del grupo</em></h2><p class="lead">La excursión más votada de cada día, quién va y lo que cuesta por persona.</p><div id="planb"></div></div></section>'+m3html()+
  `<section class="sec"><div class="w"><h2>El itinerario, <em>día a día</em></h2><p class="lead">Horas oficiales de vuestra reserva. Noruega, Alemania y Dinamarca tienen la misma hora que España. Tocad un día para ver su plan.</p><div class="days">${
   days.map(d=>`<a class="day" href="#${d.t||'resumen'}">${d.sea?`<figure><img src="img/navegacion.jpg" alt="El barco navegando en alta mar" loading="lazy"><span>Día ${d.n}</span></figure>`:`<figure>${im(d.img,d.p)}<span>Día ${d.n}</span></figure>`}<div class="b"><span class="d">${d.f}</span><h3>${esc(d.p)}</h3><span class="h">${esc(d.h)}</span><p>${esc(d.plan)}</p></div></a>`).join('')}</div>${nextNav('resumen')}</div></section>`;
 }
@@ -600,7 +633,7 @@ function port(k){
  const p=ports[k];
  const ex=p.ex?[...p.ex].sort((a,b)=>b[5]-a[5]):[];
  const best=ex.length?ex[0][0]:'';
- return hero(p.img,p.day,p.name,'',`<div class="chips">${p.chips.map(c=>`<span class="chip">${esc(c)}</span>`).join('')}</div>`,1)+
+ return hero(p.img,p.day,p.name,'',`<div class="chips">${p.chips.map(c=>`<span class="chip">${esc(c)}</span>`).join('')}${climaChip(k)}</div>`,1)+
  `<section class="sec"><div class="w intro"><div><h2>${p.title}</h2>${p.txt.map(t=>`<p>${t}</p>`).join('')}${p.libre?`<h3>Por libre</h3><ul class="libre">${p.libre.map(l=>`<li>${l}</li>`).join('')}</ul>`:''}${p.risk?`<div class="risk"><b class="${p.risk[0]}">Riesgo ${p.risk[0]}</b><span>${esc(p.risk[1])}</span></div>`:''}</div>
  <aside class="day-card"><h3>Vuestro día</h3><ul class="tl">${p.tl.map(t=>`<li class="${t[2]?'x':''}"><b>${t[0]}</b><span>${esc(t[1])}</span></li>`).join('')}</ul></aside></div></section>`+tipsBlock(k)+
  (p.must?`<section class="sec" style="padding-top:0"><div class="w"><h2>Imprescindibles <em>por libre</em></h2><div class="must">${p.must.map(m=>`<article>${im(m[0],m[1])}<div><span class="tag">Gratis o casi</span><h3>${esc(m[1])}</h3><p>${esc(m[2])}</p></div></article>`).join('')}</div></div></section>`:'')+
@@ -635,7 +668,7 @@ const PREP=[
  ['Ya, en diciembre o enero',[['p1','Comprar los vuelos: ida el 21 de agosto o el 22 muy temprano; vuelta el 29, por la tarde'],['p2','Revisar que el DNI y el pasaporte no caducan antes de septiembre de 2027'],['p3','Contratar un seguro de viaje que cubra cruceros: la consulta médica del barco se paga aparte y la tarjeta sanitaria no sirve a bordo'],['p4','Mirar en la reserva si la cuota de servicio (propinas) está incluida']]],
  ['En cuanto salgan los horarios de 2027',[['p5','Tren de Flåm en vy.no para el 26 de agosto (salida de las 08:20 aprox.)'],['p6','Barco por el Nærøyfjord y bus de vuelta en norwaysbest.com'],['p7','Bus a Dalsnibba en Geiranger para el 24 por la tarde, con cancelación gratis'],['p8','Si queréis la de Hjørundfjord en Ålesund, reservarla con MSC antes de que se llene']]],
  ['Uno o dos meses antes',[['p9','Hacer el check-in online de MSC y elegir la hora de embarque'],['p10','Descargar las tarjetas de embarque y las etiquetas de las maletas'],['p11','Decidir si os compensa el paquete de bebidas o el wifi'],['p12','Instalar MSC for Me, Vy, FRAM, DB Navigator y Rejseplanen'],['p13','Pedir una tarjeta sin comisión por cambio de divisa (coronas noruegas y danesas)']]],
- ['La semana antes',[['p14','Mirar el tiempo en yr.no, la web noruega de meteorología'],['p15','Descargar los mapas sin conexión de Copenhague, Geiranger, Ålesund, Flåm, Kiel y Lübeck'],['p16','Hacer capturas de todos los billetes por si no hay cobertura'],['p17','Preparar la mochila del primer día']]],
+ ['La semana antes',[['p14','Mirar el tiempo en yr.no, la web noruega de meteorología'],['p15','Descargar los mapas sin conexión de Copenhague, Geiranger, Ålesund, Flåm, Kiel y Lübeck'],['p16','Hacer capturas de todos los billetes por si no hay cobertura'],['p17','Preparar la mochila del primer día'],['p21','Abrir esta guía una vez con wifi y añadirla a la pantalla de inicio: así se abre sin cobertura (los votos sí necesitan conexión)']]],
  ['A bordo',[['p18','Apuntar cada noche la hora de «todos a bordo» del día siguiente y el teléfono del agente'],['p19','Reservar el teatro en la app con un día de antelación'],['p20','Poner el móvil en modo avión en los días de mar']]]
 ];
 const PACK=[
@@ -651,7 +684,7 @@ let CHK={};try{CHK=JSON.parse(localStorage.getItem('crucero-check')||'{}')}catch
 const tipsBlock=k=>TIPS[k]?`<section class="sec" style="padding-top:0"><div class="w"><div class="tips"><h2>Trucos de <em>quien ya ha ido</em></h2><ul>${TIPS[k].map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div></div></section>`:'';
 const lists=(groups,h,id)=>`<section class="sec" id="${id}" style="padding-bottom:0"><div class="w"><h2>${h}</h2><div class="lists">${groups.map(g=>`<div class="list"><h3>${esc(g[0])}</h3>${g[1].map(i=>`<label class="chk"><input type="checkbox" data-id="${i[0]}" ${CHK[i[0]]?'checked':''}><span>${esc(i[1])}</span></label>`).join('')}</div>`).join('')}</div></div></section>`;
 const prep=()=>{const all=[...PREP,...PACK].flatMap(g=>g[1]),done=all.filter(i=>CHK[i[0]]).length;
- return hero('copenhague','Para ir con todo listo','Preparativos y equipaje','Qué hacer y cuándo, y qué meter en la maleta. Lo primero que se agota son los billetes del tren de Flåm; en la maleta, capas, chubasquero con capucha y buen calzado (a finales de agosto, entre 12 y 18 °C y lluvia a menudo).',`<div class="figs" style="grid-template-columns:1fr;max-width:260px"><div><strong id="cnt">${done} / ${all.length}</strong>hechas</div></div>`,1)+
+ return hero('copenhague','Para ir con todo listo','Preparativos y equipaje','Qué hacer y cuándo, y qué meter en la maleta. Lo primero que se agota son los billetes del tren de Flåm; en la maleta, capas, chubasquero con capucha y buen calzado (a finales de agosto, entre 12 y 18 °C y lluvia a menudo).',`<div class="figs" style="grid-template-columns:1fr;max-width:260px"><div><strong id="cnt">${done} / ${all.length}</strong>hechas</div></div>`,1)+'<section class="sec" id="compras" hidden style="padding-bottom:0"><div class="w"><h2>Compras <em>del grupo</em></h2><p class="lead">Lo que se compra una vez para todos. Tocad «Me encargo» para que el resto sepa quién lo hace, y «Ya lo he comprado» cuando esté.</p><div class="compras" id="comprasb"></div></div></section>'+
  lists(PREP,'Qué hacer <em>y cuándo</em>','antes')+lists(PACK,'Qué llevar <em>en la maleta</em>','equipaje')+`<section class="sec"><div class="w"><p class="note">Las casillas se guardan en este navegador.</p>${nextNav('preparativos')}</div></section>`};
 const opin=()=>hero('geirangerfjord','Reseñas, foros y crónicas','Lo que dice la gente','Opiniones de quienes han hecho este itinerario en el MSC Euribia (seguramente vuestro barco; confirmadlo en la reserva) y en otros barcos por los mismos puertos.','',1)+
  `<section class="sec"><div class="w"><div class="say">${[['bien','Lo que más gusta'],['mal','De lo que se quejan'],['trucos','Trucos de a bordo']].map(s=>`<div class="col ${s[0]}"><h2>${s[1]}</h2>${SAY[s[0]].map(x=>`<article><h3>${esc(x[0])}</h3><p>${esc(x[1])}</p></article>`).join('')}</div>`).join('')}</div><p class="note">Resumen propio de reseñas de Cruise Critic, cruiseline.com, Fodor's, Fora y el foro de Los Viajeros (fuentes más abajo). Opiniones de pocas personas: tomadlas como pistas, no como verdades.</p></div></section>`;
@@ -703,6 +736,7 @@ function pintar(){
   const faltan=VOT.personas.filter(p=>!its.some(it=>val(p.id,it)));
   g.innerHTML=`<span>${yo?`Votas como ${cara(yo)}<b>${esc(yo.nombre)}</b><button type="button" class="vcambia">Cambiar</button>`:'<button type="button" class="vcambia">Decid quién sois para votar</button>'}</span><span>${!VOT.personas.length?'':faltan.length?`Faltan por votar: ${faltan.map(p=>esc(p.nombre)).join(', ')}`:'Habéis votado todos'}</span>`;
   g.hidden=false});
+ pintaExtra();
 }
 function quien(){
  const d=document.getElementById('quien'),hay=VOT.personas.length;
@@ -789,9 +823,64 @@ function plibre(c){
 document.addEventListener('click',e=>{const b=e.target.closest('button.price');if(b)plibre(b.dataset.pl);if(e.target.closest('#plib .qcerrar'))document.getElementById('plib').close()});
 document.addEventListener('click',e=>{if(e.target.id==='plib')e.target.close()});
 
+// ---- plan del grupo, me apunto y compras: misma tabla que los votos, con prefijo VA: (voy) y CO: (compra; 1 me encargo, 2 comprado)
+const euros=s=>{if(/gratis/i.test(s))return 0;const m=String(s).match(/(\d+)(?:-(\d+))?/);return m?(m[2]?(+m[1]+ +m[2])/2:+m[1]):null};
+const vanA=c=>VOT.personas.filter(p=>val(p.id,'VA:'+c)===1);
+const nombres=ps=>ps.map(p=>esc(p.nombre)).join(', ');
+const COMPRAS=[['FLAMTREN','Tren de Flåm, 26 de agosto','https://www.vy.no/en/traffic-and-routes/stations-and-network-maps/the-flam-railway','Lo primero: se agota los días de crucero.'],
+ ['NAEROY','Barco por el Nærøyfjord y bus de vuelta, 26 de agosto','https://www.norwaysbest.com/en/flam/things-to-do/fjord-cruise-naeroyfjord','En norwaysbest.com, la web oficial.'],
+ ['DALSNIBBA','Bus a Dalsnibba, 24 de agosto','https://geirangerfjord.no/bus-tour-to-mt-dalsnibba','Con cancelación gratis.'],
+ ['STEGA','Minibús a Stegastein, 26 de agosto','https://www.fjordtours.com/en/norway/things-to-do/sightseeing/tourist-attractions/eco-friendly-flam-stegastein-scenic-viewpoint','Solo si os da tiempo después del barco.'],
+ ['MSCEXC','Las excursiones de MSC que elijáis','https://www.msccruceros.es','En la web o la app de MSC; las buenas se llenan.'],
+ ['SHTICKET','Billete Schleswig-Holstein para Lübeck, 28 de agosto','https://www.bahn.de/faq/pk/angebot/regionale-angebote/laender-tickets/schleswig-holstein','Vale para hasta 5 personas; se puede comprar ese mismo día.']];
+function pintaExtra(){
+ const yo=VOT.personas.find(p=>p.id===YO);
+ document.querySelectorAll('.vote').forEach(el=>{const c=el.dataset.item,van=vanA(c),mio=yo&&val(yo.id,'VA:'+c)===1;
+  el.insertAdjacentHTML('beforeend',`<div class="vvan"><button type="button" class="vapunta" data-c="${c}" aria-pressed="${!!mio}">${mio?'Voy':'Me apunto'}</button><span>${van.length?`Van ${van.length}: ${nombres(van)}`:'No va nadie todavía'}</span></div>`)});
+ const pl=document.getElementById('planb');
+ if(pl){let tm=0,tl=0,hay=0;
+  const rows=['d3','d4','d5','d7','d8'].map(k=>{const p=ports[k];let g=null,mx=0;p.ex.forEach(e=>{const n=nota(e[0]);if(n>mx){mx=n;g=e}});
+   if(!g)return `<a class="prow" href="#${k}"><span class="pd">${p.day.split(' · ')[0]}<b>${esc(p.name)}</b></span><span class="pe"><i>Sin votos todavía</i></span><span class="pp"></span></a>`;
+   const l=LIB[g[0]],li=euros(l[0]),van=vanA(g[0]);hay++;tm+=g[3];tl+=li??g[3];
+   return `<a class="prow" href="#${k}"><span class="pd">${p.day.split(' · ')[0]}<b>${esc(p.name)}</b></span><span class="pe">${esc(g[1])}<small>${van.length?`Van ${van.length}: ${nombres(van)}`:'No se ha apuntado nadie'}</small></span><span class="pp">${g[3]} €<small>${li==null?'solo con MSC':'por libre '+esc(l[0])}</small></span></a>`});
+  pl.innerHTML=`<div class="plan">${rows.join('')}</div>${hay?`<div class="ptot"><div><span>Con MSC</span><strong>${tm} €</strong></div><div class="li"><span>Por libre donde se puede</span><strong>~${Math.round(tl)} €</strong></div></div><p class="note">Por persona, con la excursión más votada de cada día. Los precios por libre son aproximados.</p>`:'<p class="note">Cuando votéis en cada día, aquí saldrá la excursión elegida y lo que cuesta.</p>'}`;
+  pl.closest('section').hidden=false}
+ const cb=document.getElementById('comprasb');
+ if(cb){cb.innerHTML=COMPRAS.map(([c,n,u,h])=>{const it='CO:'+c,st=Math.max(0,...VOT.personas.map(p=>val(p.id,it))),qu=VOT.personas.filter(p=>val(p.id,it)===st),mio=yo?val(yo.id,it):0;
+   return `<div class="crow s${st}"><div class="cn"><b>${n}</b><small>${h} <a href="${u}" target="_blank" rel="noopener">Web</a></small></div><div class="cest"><span class="cst">${st===2?`Comprado · ${nombres(qu)}`:st===1?`Lo compra ${nombres(qu)}`:'Nadie se encarga'}</span><button type="button" class="vcompra" data-c="${c}">${['Me encargo','Ya lo he comprado','Deshacer'][mio]}</button></div></div>`}).join('');
+  cb.closest('section').hidden=false}
+}
+document.addEventListener('click',e=>{
+ const a=e.target.closest('.vapunta'),c=e.target.closest('.vcompra');if(!a&&!c)return;
+ const it=a?'VA:'+a.dataset.c:'CO:'+c.dataset.c,v=YO?(a?(val(YO,it)?0:1):(val(YO,it)+1)%3):1;
+ if(!YO){pend={it,v};quien()}else votar(it,v)});
+
+// ---- «todos a bordo»: hora aproximada de cada puerto (la buena, en el diario de a bordo). ?ahora=2027-08-26T13:40 para probar.
+const PD={d1:'2027-08-22',d3:'2027-08-24',d4:'2027-08-25',d5:'2027-08-26',d7:'2027-08-28',d8:'2027-08-29'};
+const BORDO={d1:['Copenhague','16:00'],d3:['Geiranger','20:00'],d4:['Ålesund','16:30'],d5:['Flåm','17:00'],d7:['Kiel','18:00']};
+const AHORA=()=>{const q=new URLSearchParams(location.search).get('ahora');return q?new Date(q+'+02:00'):new Date()};
+function bordo(){const el=document.getElementById('bordo'),now=AHORA(),hoy=now.toLocaleDateString('sv-SE',{timeZone:'Europe/Madrid'}),k=Object.keys(BORDO).find(k=>PD[k]===hoy);
+ if(!k)return el.hidden=true;const [sitio,h]=BORDO[k],min=Math.round((new Date(`${hoy}T${h}:00+02:00`)-now)/6e4);
+ if(min<-120)return el.hidden=true;
+ el.classList.toggle('ya',min<60);
+ el.innerHTML=min>0?`<span>Todos a bordo en ${sitio} · ${h}</span><b>Quedan ${min>=60?Math.floor(min/60)+' h ':''}${min%60} min</b><small>Aprox.: la buena, en el diario de a bordo</small>`:`<span>Ya deberíais estar a bordo en ${sitio}</span><small>Aprox.: la buena, en el diario de a bordo</small>`;
+ el.hidden=false}
+setInterval(bordo,30000);
+
+// ---- tiempo: media del 15 al 31 de agosto, 2015-2024 (Open-Meteo); previsión real cuando falten 15 días o menos
+const CLIMA={d1:[15,21,43],d3:[12,19,64],d4:[11,17,62],d5:[12,19,62],d7:[14,22,40],d8:[15,21,43]};
+const COORD={d1:[55.69,12.6],d3:[62.1,7.21],d4:[62.47,6.15],d5:[60.86,7.11],d7:[54.32,10.14],d8:[55.69,12.6]};
+const climaChip=k=>CLIMA[k]?`<span class="chip" id="clima">Agosto: ${CLIMA[k][0]}–${CLIMA[k][1]} °C, llueve ${Math.round(CLIMA[k][2]/10)} días de 10</span>`:'';
+async function prevision(k){const f=PD[k],dias=f&&(new Date(f)-AHORA())/864e5;if(!(dias>=-1&&dias<=15))return;
+ try{const [la,lo]=COORD[k],r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Europe%2FBerlin&start_date=${f}&end_date=${f}`),d=(await r.json()).daily,el=document.getElementById('clima');
+  if(el&&d)el.textContent=`Previsión: ${Math.round(d.temperature_2m_min[0])}–${Math.round(d.temperature_2m_max[0])} °C · ${d.precipitation_probability_max[0]} % de lluvia`}catch(e){}}
+
+// ---- sin cobertura: el service worker guarda la guía y las fotos (sw.js)
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+
 function show(){
  const h=location.hash.slice(1),sub=ALIAS[h],k=sub||(order.includes(h)?h:'resumen');
- app.innerHTML=`<div class="pane on">${view(k)}</div>`;if(k==='resumen')mapa3d();
+ app.innerHTML=`<div class="pane on">${view(k)}</div>`;if(k==='resumen')mapa3d();prevision(k);bordo();
  for(const a of document.querySelectorAll('.top [data-k],#bsheet [data-k]')){const on=a.dataset.k===k;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');if(on&&a.parentElement===tabs)a.scrollIntoView({inline:'center',block:'nearest'})}
  ddb.classList.toggle('on',isDay(k));ddl.innerHTML=isDay(k)?`<small>${label[k][0]}</small> ${esc(ports[k].name)}`:'Días';dd(false);sheet(false);bsel(k);pintar();
  if(sub)document.getElementById(sub)?.scrollIntoView();else window.scrollTo(0,0);
