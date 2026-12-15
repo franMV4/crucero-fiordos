@@ -174,6 +174,22 @@ em{font-family:var(--serif);font-style:italic;font-weight:500}p em{font-size:1.1
 .m3z{position:absolute;right:16px;bottom:16px;display:flex;flex-direction:column;gap:8px}
 .m3z button{width:44px;height:44px;padding:0;border-radius:14px;font-size:21px;line-height:1}
 @media(max-width:760px){.m3{border-radius:20px;height:clamp(440px,70vh,620px)}.m3v{left:10px;right:64px;bottom:10px}.m3z{right:10px;bottom:10px}}
+.bnav,.bsheet{display:none}
+@media(max-width:760px){
+.top{display:none}
+body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+.bnav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;position:fixed;z-index:30;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));translate:-50% 0;width:min(calc(100% - 28px),420px);height:68px;padding:0 6px;border-radius:34px;background:light-dark(#fff,#0b0f10);box-shadow:0 0 0 6px light-dark(#ffffffa6,#ffffff17),0 18px 40px -12px #0a1e2270}
+.bnav a,.bnav button{position:relative;z-index:1;display:grid;place-items:center;height:56px;border:0;padding:0;background:none;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:28px}
+.bnav a:focus-visible,.bnav button:focus-visible{outline:2px solid var(--acc);outline-offset:-4px}
+.bnav svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:color .25s}
+.bnav .on{color:#fff}
+.bdot{position:absolute;left:0;top:6px;width:56px;height:56px;border-radius:50%;background:light-dark(#15363a,#3b7f83);box-shadow:0 8px 18px -6px #15363a99;transition:transform .4s cubic-bezier(.3,1.25,.5,1)}
+.bbadge{position:absolute;top:13px;left:calc(50% + 6px);width:10px;height:10px;border-radius:50%;background:#f0892f;box-shadow:0 0 0 2px light-dark(#fff,#0b0f10)}
+.bbadge[hidden]{display:none}
+.ddm.bsheet{display:block;position:fixed;left:12px;right:12px;top:auto;bottom:calc(98px + env(safe-area-inset-bottom));width:auto;max-height:min(70vh,640px);overflow:auto;z-index:29}
+.ddm.bsheet[hidden]{display:none}
+}
+@media(prefers-reduced-motion:reduce){.bdot{transition:none}}
 footer{border-top:1px solid var(--line);padding:26px 0;font-size:13px;color:var(--mut)}
 </style>
 </head>
@@ -181,6 +197,8 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:13px;color:var(
 <header class="top"><div class="w"><a class="brand" href="#resumen">Fiordos 2027</a><a class="pill" href="#resumen" data-k="resumen">Resumen</a><div class="dd"><button class="pill ddb" id="ddb" type="button" aria-expanded="false" aria-controls="ddm" aria-haspopup="true"><span id="ddl">Días</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="ddm" id="ddm" hidden></div></div><span class="sep"></span><nav class="tabs" id="tabs" aria-label="Secciones"></nav></div></header>
 <main id="app"><p class="w sec">Cargando la guía…</p></main>
 <footer><div class="w">Notas de elaboración propia a partir de reseñas de TripAdvisor, Cruise Critic, cruiseline.com y foros; no son medias oficiales. Precios por libre de 2025-2026, en 2027 pueden subir algo. Fotos de Wikimedia Commons, créditos en la pestaña Consejos.</div></footer>
+<nav class="bnav" id="bnav" aria-label="Secciones"><span class="bdot" aria-hidden="true"></span><a href="#resumen" data-b="resumen" aria-label="Resumen"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></a><button type="button" data-b="dias" id="bdias" aria-label="Días" aria-expanded="false" aria-controls="bsheet"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button><a href="#preparativos" data-b="preparativos" aria-label="Preparativos y equipaje"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="7.5" width="17" height="12.5" rx="3"/><path d="M9 7.5v-2A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5v2M8.5 11v5.5M15.5 11v5.5"/></svg><i class="bbadge" hidden></i></a><a href="#dinero" data-b="dinero" aria-label="Presupuesto"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 8.7a4 4 0 1 0 0 6.6M7.5 11h5.5M7.5 13.2h5"/></svg></a><a href="#opiniones" data-b="opiniones" aria-label="Opiniones y consejos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5c0 3.9-3.6 7-8 7-1.1 0-2.2-.2-3.1-.6L4.5 19.5l1.3-3.7A6.6 6.6 0 0 1 4 11.5c0-3.9 3.6-7 8-7s8 3.1 8 7z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/></svg></a></nav><div class="ddm bsheet" id="bsheet" hidden></div>
+
 <script>
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -288,8 +306,9 @@ const ports={
   ex:[['COP23D','Copenhague y sus lugares símbolo','sirenita',81,'4 h',6,'Solo compensa por llevar las maletas y tener el traslado resuelto.']]}
 };
 
-const order=['resumen','d1','d3','d4','d5','d7','d8','opiniones','preparativos','equipaje','dinero','consejos'];
-const label={resumen:['','Resumen'],opiniones:['','Opiniones'],preparativos:['','Preparativos'],equipaje:['','Equipaje'],dinero:['','Presupuesto'],consejos:['','Consejos']};
+const order=['resumen','d1','d3','d4','d5','d7','d8','preparativos','dinero','opiniones'];
+const ALIAS={equipaje:'preparativos',consejos:'opiniones'};   // pestañas antiguas, ahora juntas
+const label={resumen:['','Resumen'],opiniones:['','Opiniones y consejos'],preparativos:['','Preparativos y equipaje'],dinero:['','Presupuesto']};
 for(const k in ports){const d=days.find(x=>x.t===k);label[k]=['Día '+d.n,ports[k].tab]}
 
 const cmp=[['Geiranger',107,75,'Dalsnibba'],['Ålesund',98,30,'Islas o acuario'],['Flåm',426,135,'Tren y Nærøyfjord'],['Kiel',134,30,'Lübeck']];
@@ -459,9 +478,9 @@ function dinero(){
  <p class="note" style="margin-top:22px">Hellesylt no aparece porque os recomiendo no hacer excursión allí.</p>${nextNav('dinero')}</div></section>`;
 }
 function consejos(){
- return `<section class="sec"><div class="w"><h2>Para no quedaros <em>en tierra</em></h2><p class="lead">Seis reglas que valen para todos los puertos.</p><div class="rules">${rules.map(r=>`<div><h3>${r[0]}</h3><p>${r[1]}</p></div>`).join('')}</div>
+ return `<section class="sec" id="consejos"><div class="w"><h2>Para no quedaros <em>en tierra</em></h2><p class="lead">Seis reglas que valen para todos los puertos.</p><div class="rules">${rules.map(r=>`<div><h3>${r[0]}</h3><p>${r[1]}</p></div>`).join('')}</div>
  <h2 style="margin-top:56px">Fuentes</h2><ul class="cred">${src.map(s=>`<li><a href="${s[1]}">${esc(s[0])}</a></li>`).join('')}</ul>
- <h2 style="margin-top:40px">Créditos de las fotos</h2><p class="note">Fotos de Wikimedia Commons; algunas excursiones se ilustran con una foto del mismo lugar o de la misma actividad.</p><ul class="cred">${CRED.map(c=>`<li><a href="${esc(c[3])}">${esc(c[0])}</a>, ${esc(c[1])} · ${esc(c[2])}</li>`).join('')}</ul>${nextNav('consejos')}</div></section>`;
+ <h2 style="margin-top:40px">Créditos de las fotos</h2><p class="note">Fotos de Wikimedia Commons; algunas excursiones se ilustran con una foto del mismo lugar o de la misma actividad.</p><ul class="cred">${CRED.map(c=>`<li><a href="${esc(c[3])}">${esc(c[0])}</a>, ${esc(c[1])} · ${esc(c[2])}</li>`).join('')}</ul>${nextNav('opiniones')}</div></section>`;
 }
 const TIPS={
  d1:['Quien ha hecho este crucero recomienda llegar uno o dos días antes: Copenhague gusta mucho más de lo esperado y quitáis el riesgo de un retraso del vuelo.','Copenhague tiene tres terminales de cruceros. Mirad en vuestros billetes cuál es (normalmente Oceankaj). Desde ahí, bus 25 hasta el metro Orientkaj y la línea M4 al centro, unos 15 minutos.','Del aeropuerto a la terminal en taxi, unos 30 minutos y entre 350 y 550 coronas danesas según la hora.','Las maletas llegan al camarote por la tarde. Llevad en la mochila el bañador, la medicación, los cargadores y una muda.'],
@@ -494,18 +513,15 @@ src.push(...SRC2);
 
 let CHK={};try{CHK=JSON.parse(localStorage.getItem('crucero-check')||'{}')}catch(e){}
 const tipsBlock=k=>TIPS[k]?`<section class="sec" style="padding-top:0"><div class="w"><div class="tips"><h2>Trucos de <em>quien ya ha ido</em></h2><ul>${TIPS[k].map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div></div></section>`:'';
-const checklist=(groups,title,lead,img)=>{
- const all=groups.flatMap(g=>g[1]),done=all.filter(i=>CHK[i[0]]).length;
- return hero(img,'Para ir con todo listo',title,lead,`<div class="figs" style="grid-template-columns:1fr;max-width:260px"><div><strong id="cnt">${done} / ${all.length}</strong>hechas</div></div>`,1)+
- `<section class="sec"><div class="w"><div class="lists">${groups.map(g=>`<div class="list"><h3>${esc(g[0])}</h3>${g[1].map(i=>`<label class="chk"><input type="checkbox" data-id="${i[0]}" ${CHK[i[0]]?'checked':''}><span>${esc(i[1])}</span></label>`).join('')}</div>`).join('')}</div><p class="note">Las casillas se guardan en este navegador.</p>${nextNav(location.hash.slice(1))}</div></section>`;
-};
-const prep=()=>checklist(PREP,'Preparativos','Qué hacer y cuándo, de ahora hasta el embarque. Lo que se agota primero son los billetes del tren de Flåm.','copenhague');
-const pack=()=>checklist(PACK,'Equipaje','Lo que repiten las guías y los cruceristas: capas, chubasquero con capucha y buen calzado. A finales de agosto hace entre 12 y 18 °C y llueve a menudo.','aguila');
+const lists=(groups,h,id)=>`<section class="sec" id="${id}" style="padding-bottom:0"><div class="w"><h2>${h}</h2><div class="lists">${groups.map(g=>`<div class="list"><h3>${esc(g[0])}</h3>${g[1].map(i=>`<label class="chk"><input type="checkbox" data-id="${i[0]}" ${CHK[i[0]]?'checked':''}><span>${esc(i[1])}</span></label>`).join('')}</div>`).join('')}</div></div></section>`;
+const prep=()=>{const all=[...PREP,...PACK].flatMap(g=>g[1]),done=all.filter(i=>CHK[i[0]]).length;
+ return hero('copenhague','Para ir con todo listo','Preparativos y equipaje','Qué hacer y cuándo, y qué meter en la maleta. Lo primero que se agota son los billetes del tren de Flåm; en la maleta, capas, chubasquero con capucha y buen calzado (a finales de agosto, entre 12 y 18 °C y lluvia a menudo).',`<div class="figs" style="grid-template-columns:1fr;max-width:260px"><div><strong id="cnt">${done} / ${all.length}</strong>hechas</div></div>`,1)+
+ lists(PREP,'Qué hacer <em>y cuándo</em>','antes')+lists(PACK,'Qué llevar <em>en la maleta</em>','equipaje')+`<section class="sec"><div class="w"><p class="note">Las casillas se guardan en este navegador.</p>${nextNav('preparativos')}</div></section>`};
 const opin=()=>hero('geirangerfjord','Reseñas, foros y crónicas','Lo que dice la gente','Opiniones de quienes han hecho este itinerario en el MSC Euribia (seguramente vuestro barco; confirmadlo en la reserva) y en otros barcos por los mismos puertos.','',1)+
- `<section class="sec"><div class="w"><div class="say">${[['bien','Lo que más gusta'],['mal','De lo que se quejan'],['trucos','Trucos de a bordo']].map(s=>`<div class="col ${s[0]}"><h2>${s[1]}</h2>${SAY[s[0]].map(x=>`<article><h3>${esc(x[0])}</h3><p>${esc(x[1])}</p></article>`).join('')}</div>`).join('')}</div><p class="note">Resumen propio de reseñas de Cruise Critic, cruiseline.com, Fodor's, Fora y el foro de Los Viajeros (fuentes en Consejos). Opiniones de pocas personas: tomadlas como pistas, no como verdades.</p>${nextNav('opiniones')}</div></section>`;
+ `<section class="sec"><div class="w"><div class="say">${[['bien','Lo que más gusta'],['mal','De lo que se quejan'],['trucos','Trucos de a bordo']].map(s=>`<div class="col ${s[0]}"><h2>${s[1]}</h2>${SAY[s[0]].map(x=>`<article><h3>${esc(x[0])}</h3><p>${esc(x[1])}</p></article>`).join('')}</div>`).join('')}</div><p class="note">Resumen propio de reseñas de Cruise Critic, cruiseline.com, Fodor's, Fora y el foro de Los Viajeros (fuentes más abajo). Opiniones de pocas personas: tomadlas como pistas, no como verdades.</p></div></section>`;
 document.addEventListener('change',e=>{const c=e.target.closest('.chk input');if(!c)return;CHK[c.dataset.id]=c.checked;try{localStorage.setItem('crucero-check',JSON.stringify(CHK))}catch(x){}const all=[...document.querySelectorAll('.chk input')];const n=document.getElementById('cnt');if(n)n.textContent=all.filter(i=>i.checked).length+' / '+all.length});
 
-const view=k=>k==='opiniones'?opin():k==='preparativos'?prep():k==='equipaje'?pack():k==='resumen'?resumen():k==='dinero'?dinero():k==='consejos'?consejos():port(k);
+const view=k=>k==='opiniones'?opin()+consejos():k==='preparativos'?prep():k==='resumen'?resumen():k==='dinero'?dinero():port(k);
 const tabs=document.getElementById('tabs'),app=document.getElementById('app');
 const isDay=k=>k in ports, ddb=document.getElementById('ddb'), ddm=document.getElementById('ddm'), ddl=document.getElementById('ddl');
 tabs.innerHTML=order.filter(k=>k!=='resumen'&&!isDay(k)).map(k=>`<a class="pill" href="#${k}" data-k="${k}">${label[k][1]}</a>`).join('');
@@ -515,12 +531,25 @@ ddb.addEventListener('click',()=>dd(ddm.hidden));
 document.addEventListener('click',e=>{if(!ddm.hidden&&!e.target.closest('.dd'))dd(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ddm.hidden){dd(false);ddb.focus()}
  if(!ddm.hidden&&(e.key==='ArrowDown'||e.key==='ArrowUp')){e.preventDefault();const a=[...ddm.querySelectorAll('a')],i=a.indexOf(document.activeElement);a[(i+(e.key==='ArrowDown'?1:a.length-1))%a.length].focus()}});
+// barra inferior (móvil)
+const bnav=document.getElementById('bnav'),bdot=bnav.querySelector('.bdot'),bsheet=document.getElementById('bsheet'),bdias=document.getElementById('bdias');
+bsheet.innerHTML=ddm.innerHTML;
+const sheet=open=>{bsheet.hidden=!open;bdias.setAttribute('aria-expanded',open);if(open)(bsheet.querySelector('a[aria-current]')||bsheet.querySelector('a')).focus()};
+bdias.addEventListener('click',()=>sheet(bsheet.hidden));
+document.addEventListener('click',e=>{if(!bsheet.hidden&&!e.target.closest('#bsheet,#bdias'))sheet(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!bsheet.hidden){sheet(false);bdias.focus()}});
+const ALL=[...PREP,...PACK].flatMap(g=>g[1]).map(i=>i[0]);
+const badge=()=>{bnav.querySelector('.bbadge').hidden=ALL.every(i=>CHK[i])};
+const placeDot=()=>{const a=bnav.querySelector('.on');bdot.style.opacity=a?1:0;if(a)bdot.style.transform=`translateX(${a.offsetLeft+a.offsetWidth/2-28}px)`};
+const bsel=k=>{const b=isDay(k)?'dias':k;for(const a of bnav.querySelectorAll('[data-b]'))a.classList.toggle('on',a.dataset.b===b);placeDot();badge()};
+addEventListener('resize',placeDot);
+document.addEventListener('change',e=>{if(e.target.closest('.chk'))badge()});
 function show(){
- const k=order.includes(location.hash.slice(1))?location.hash.slice(1):'resumen';
+ const h=location.hash.slice(1),sub=ALIAS[h],k=sub||(order.includes(h)?h:'resumen');
  app.innerHTML=`<div class="pane on">${view(k)}</div>`;if(k==='resumen')mapa3d();
- for(const a of document.querySelectorAll('.top [data-k]')){const on=a.dataset.k===k;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');if(on&&a.parentElement===tabs)a.scrollIntoView({inline:'center',block:'nearest'})}
- ddb.classList.toggle('on',isDay(k));ddl.innerHTML=isDay(k)?`<small>${label[k][0]}</small> ${esc(ports[k].name)}`:'Días';dd(false);
- window.scrollTo(0,0);
+ for(const a of document.querySelectorAll('.top [data-k],#bsheet [data-k]')){const on=a.dataset.k===k;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');if(on&&a.parentElement===tabs)a.scrollIntoView({inline:'center',block:'nearest'})}
+ ddb.classList.toggle('on',isDay(k));ddl.innerHTML=isDay(k)?`<small>${label[k][0]}</small> ${esc(ports[k].name)}`:'Días';dd(false);sheet(false);bsel(k);
+ if(sub)document.getElementById(sub)?.scrollIntoView();else window.scrollTo(0,0);
 }
 addEventListener('hashchange',show);show();
 }
