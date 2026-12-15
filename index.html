@@ -6,12 +6,12 @@
 <title>Crucero por los fiordos</title>
 <meta name="claude:search" content="Guía de lujo por pestañas para un crucero de 8 días por los fiordos noruegos desde Copenhague: Geiranger, Ålesund, Flåm y Kiel. Cada día tiene su pestaña con foto grande, plan recomendado, horario para volver al barco y todas las excursiones del barco con foto, nota y precio. Incluye opiniones de cruceristas, una lista de preparativos y otra de equipaje con casillas para marcar. Estilo de agencia de viajes de alta gama, con fotografía a pantalla completa y tipografía serif.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..700&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fbfbfa,#0a1113);--ink:light-dark(#111a1c,#edf3f3);--mut:light-dark(#5a6a6d,#9cb0b3);--card:light-dark(#ffffff,#111b1e);--line:light-dark(#e3e8e7,#213135);--fj:#15363a;--fj2:#0d2427;--acc:#c4402f;--ok:light-dark(#1d7550,#62d29c);--mid:light-dark(#9a5a00,#f0b45a);--serif:"Cormorant Garamond",Georgia,serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Geist,system-ui,sans-serif;overflow-x:clip}
 img{display:block;max-width:100%}
 a{color:inherit}
 h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.05;margin:0 0 .35em;letter-spacing:-.01em}
@@ -21,7 +21,7 @@ em{font-family:var(--serif);font-style:italic;font-weight:500}p em{font-size:1.1
 .top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border-bottom:1px solid var(--line)}
 .top .w{display:flex;align-items:center;gap:10px;min-height:66px}
 .brand{font:italic 600 25px var(--serif);white-space:nowrap;text-decoration:none;margin-right:14px}
-.pill{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:0 16px;border-radius:99px;border:1px solid transparent;background:none;color:var(--mut);font:600 14px Manrope,sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
+.pill{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:0 16px;border-radius:99px;border:1px solid transparent;background:none;color:var(--mut);font:600 14px Geist,sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
 .pill:hover{color:var(--ink);background:light-dark(#eef2f1,#172427)}
 .pill[aria-current=page],.pill.on{background:var(--fj);color:#fff;border-color:var(--fj)}
 .pill:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
@@ -42,7 +42,7 @@ em{font-family:var(--serif);font-style:italic;font-weight:500}p em{font-size:1.1
 .ddm img,.ddm i{width:64px;height:48px;border-radius:10px;object-fit:cover;background:var(--fj);display:block}
 .ddm b{display:block;font:600 20px/1.1 var(--serif);color:var(--ink)}
 .ddm span{font-size:13px;color:var(--mut)}
-.ddm em{font-size:12px;color:var(--mut);font-style:normal;font-family:Manrope,sans-serif;text-align:right}
+.ddm em{font-size:12px;color:var(--mut);font-style:normal;font-family:Geist,sans-serif;text-align:right}
 .ddm .sea{opacity:.85}.ddm .sea i{display:grid;place-items:center;color:#cfe3e4;font:italic 500 13px var(--serif)}
 @media(max-width:760px){.brand{display:none}.top .w{padding:0 12px;gap:6px}.pill{padding:0 13px}.sep{display:none}.ddm{position:fixed;left:12px;right:12px;top:72px;width:auto}}
 @media(prefers-reduced-motion:reduce){.ddm{animation:none}.pill svg{transition:none}}
@@ -115,13 +115,6 @@ em{font-family:var(--serif);font-style:italic;font-weight:500}p em{font-size:1.1
 .lbl{font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px}
 .lbl.top{background:var(--acc);color:#fff}.lbl.no{background:light-dark(#eef1f0,#1d2b2f);color:var(--mut)}
 .card.pick{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
-.cmp{display:grid;gap:22px;margin-top:10px}
-.cmp .row{display:grid;grid-template-columns:200px minmax(0,1fr);gap:18px;align-items:center}
-.cmp .row>b{font:600 22px var(--serif)}
-.cmp .bars{display:grid;gap:6px}
-.cmp .bars span{display:block;height:30px;border-radius:8px;font-size:14px;font-weight:700;line-height:30px;padding:0 12px;white-space:nowrap;color:#fff}
-.cmp .ms{background:#2f4f8f}.cmp .li{background:#1d7550}
-@media(max-width:640px){.cmp .row{grid-template-columns:1fr;gap:8px}}
 .big3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:36px}
 .big3 div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
 .big3 strong{display:block;font:600 clamp(36px,5vw,56px)/1 var(--serif);margin-bottom:6px}
@@ -154,20 +147,20 @@ em{font-family:var(--serif);font-style:italic;font-weight:500}p em{font-size:1.1
 .m3 canvas:active{cursor:grabbing}
 .m3load{position:absolute;inset:0;display:grid;place-items:center;color:#cfe3e4;font:italic 500 22px var(--serif);transition:opacity .6s;pointer-events:none}
 .m3.ok .m3load{opacity:0}
-.m3h{position:absolute;inset:0;display:grid;place-items:center;background:#06121499;color:#fff;font:600 17px Manrope,sans-serif;opacity:0;transition:opacity .25s;pointer-events:none}
+.m3h{position:absolute;inset:0;display:grid;place-items:center;background:#06121499;color:#fff;font:600 17px Geist,sans-serif;opacity:0;transition:opacity .25s;pointer-events:none}
 .m3h.on{opacity:1}
 .m3l{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .pin{position:absolute;left:0;top:0;display:flex;align-items:center;gap:9px;text-decoration:none;pointer-events:auto;translate:-6px -50%;will-change:transform}
 .pin[hidden]{display:none}
 .pin.l{flex-direction:row-reverse;translate:calc(-100% + 6px) -50%}
 .pin i{flex:none;width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px var(--acc),0 0 0 9px #c4402f3d}
-.pin span{background:#fffffff2;color:#0f2326;border-radius:10px;padding:5px 11px 6px;font:600 11.5px/1.25 Manrope,sans-serif;box-shadow:0 8px 20px -8px #000a;white-space:nowrap}
+.pin span{background:#fffffff2;color:#0f2326;border-radius:10px;padding:5px 11px 6px;font:600 11.5px/1.25 Geist,sans-serif;box-shadow:0 8px 20px -8px #000a;white-space:nowrap}
 .pin b{display:block;font:600 18px/1.05 var(--serif)}
 .pin.lite span{display:none}
 .pin:hover span,.pin:focus-visible span{background:#fff;outline:2px solid var(--acc)}
 .m3v{position:absolute;left:16px;right:72px;bottom:16px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
 .m3v::-webkit-scrollbar{display:none}
-.m3v button,.m3z button{flex:none;min-height:42px;padding:0 17px;border-radius:99px;border:1px solid #ffffff3d;background:#0b1d21b3;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#e8f1f1;font:600 13.5px Manrope,sans-serif;cursor:pointer;transition:background .2s,color .2s}
+.m3v button,.m3z button{flex:none;min-height:42px;padding:0 17px;border-radius:99px;border:1px solid #ffffff3d;background:#0b1d21b3;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#e8f1f1;font:600 13.5px Geist,sans-serif;cursor:pointer;transition:background .2s,color .2s}
 .m3v button:hover,.m3z button:hover{background:#163a40d9}
 .m3v button[aria-pressed=true]{background:#fff;color:#0f2326;border-color:#fff}
 .m3v button:focus-visible,.m3z button:focus-visible{outline:2px solid #fff;outline-offset:2px}
@@ -198,6 +191,68 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
 }
 @media(prefers-reduced-motion:reduce){.bdot{transition:none}}
 footer{border-top:1px solid var(--line);padding:26px 0;font-size:13px;color:var(--mut)}
+/* estilo 2026-12: sans moderna, secciones alternas claro/gris, una banda oscura por puerto y un solo acento */
+:root{--bg:light-dark(#f6f7f7,#0b0f10);--bg2:light-dark(#eaeef0,#121a1c);--card:light-dark(#fff,#151d20);--line:light-dark(#dce2e4,#223033);--ink:light-dark(#0e1b1e,#eef3f3);--mut:light-dark(#55656a,#9aacb0);--serif:"Bricolage Grotesque",system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,monospace}
+body{font-family:Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--serif);font-weight:650;letter-spacing:-.03em;line-height:1.04;font-optical-sizing:auto}
+h2{font-size:clamp(30px,3.6vw,44px)}h3{font-size:21px;letter-spacing:-.02em}
+h1 em,h2 em,h3 em{font-family:inherit;font-style:normal;font-weight:300}
+p em,li em{font-family:inherit;font-size:1em;font-style:italic;font-weight:500;line-height:inherit}
+.brand{font:700 21px var(--serif);letter-spacing:-.04em}
+.hero h1{font-size:clamp(44px,7vw,84px);font-weight:700;letter-spacing:-.045em;line-height:.98}
+.figs strong,.big3 strong{font-weight:600;letter-spacing:-.04em}
+.ddm b,.pin b,.m3c b,.day h3,.card h3,.next a{letter-spacing:-.025em}
+.tl b,.price,.day .h,.ddm em,.chip,.card .m,.day figure span{font-family:var(--mono);font-size:12.5px;letter-spacing:-.01em}
+.pane>.sec,.pane>.sec[style]{padding-top:72px!important;padding-bottom:72px!important}
+.pane>.sec:nth-child(odd of .sec){background:var(--bg2)}
+.pane>.sec+.sec{border-top:1px solid var(--line)}
+.sec:has(>.w>.tips){color-scheme:dark;background:#0f2a2e!important;color:var(--ink);border-top:0!important}
+.tips{background:none;border:0;padding:0;border-radius:0}
+.tips h2{font-size:clamp(30px,3.6vw,44px);margin-bottom:22px}.tips li{font-size:16px;color:#d5e3e4}
+:is(.card,.day,.list,.rules>div,.big3>div,.say article,.must article,.day-card){border-radius:16px;box-shadow:none}
+:is(.card,.day){transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s}
+:is(.card,.day):hover{transform:translateY(-3px);box-shadow:0 18px 36px -22px #0e2a2e59}
+:is(.card,.day):active{transform:translateY(-1px) scale(.99)}
+.say article{border-left-width:3px}
+@media(prefers-reduced-motion:reduce){:is(.card,.day){transition:none}:is(.card,.day):hover{transform:none}}
+/* tacto Apple: respuesta al pulsar, muelles sin rebote, materiales translúcidos */
+:root{--spring:linear(0,.049 5%,.156 10%,.283 15%,.408 20%,.62 30%,.769 40%,.864 50%,.922 60%,.956 70%,.976 80%,.993 90%,1)}
+.pill{transition:background .2s,color .2s,border-color .2s,transform .4s var(--spring)}
+.m3v button,.m3z button{transition:background .2s,color .2s,transform .4s var(--spring)}
+.bnav a,.bnav button,.ddm a,.next a{transition:transform .4s var(--spring),background .2s}
+:is(.pill,.m3v button,.m3z button,.bnav a,.bnav button,.ddm a,.next a):active{transform:scale(.96);transition-duration:.1s}
+.top{background:color-mix(in srgb,var(--bg) 72%,transparent);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border-bottom:.5px solid var(--line)}
+.figs div,.chip{box-shadow:inset 0 1px 0 #ffffff2e}
+.ddm{animation:none;background:color-mix(in srgb,var(--card) 84%,transparent);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);transform-origin:24px 0;transition:opacity .2s,scale .45s var(--spring),display .45s allow-discrete}
+.ddm[hidden]{opacity:0;scale:.96}
+@starting-style{.ddm:not([hidden]){opacity:0;scale:.96}}
+.pane{animation:in .55s var(--spring) both}
+.chk input:checked{animation:tick .35s var(--spring)}
+@keyframes tick{from{scale:.8}}
+.note,.card .m,.day .d{letter-spacing:.01em}
+@media(max-width:760px){
+ .bnav{background:color-mix(in srgb,light-dark(#fff,#0b0f10) 74%,transparent);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);box-shadow:inset 0 1px 0 light-dark(#fff,#ffffff1f),0 0 0 .5px light-dark(#0e1b1e24,#ffffff1f),0 18px 40px -14px #0a1e2266}
+ .bdot{transition:transform .45s var(--spring)}
+ .ddm.bsheet{transform-origin:30% 100%;background:color-mix(in srgb,#15363a 88%,transparent)}
+ .ddm.bsheet[hidden]{display:none}
+}
+/* presupuesto: barras verticales */
+.vc{margin:8px 0 0;max-width:640px}
+.vleg{display:flex;gap:20px;font-size:13px;color:var(--mut);margin-bottom:34px}
+.vleg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px;vertical-align:-1px;background:var(--c)}
+.vcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:16px}
+.vbars{height:170px;display:flex;justify-content:center;align-items:flex-end;gap:6px;border-bottom:1px solid var(--line)}
+.vbars span{position:relative;flex:0 1 42px;height:max(calc(var(--h) * 100%),26px)}
+.vbars span::before{content:"";position:absolute;inset:0;border-radius:8px 8px 2px 2px;background:var(--c);transform-origin:bottom;animation:crece .9s var(--spring) both;animation-delay:calc(var(--i) * 70ms + 120ms)}
+.vbars b{position:absolute;bottom:100%;left:50%;translate:-50% -6px;font:600 12px var(--mono);letter-spacing:-.02em;white-space:nowrap;color:var(--ink)}
+.vc .ms{--c:#2f4f8f}.vc .li{--c:#1d7550}
+.vcol p{margin:12px 0 0;font-size:13px;line-height:1.35;color:var(--mut);text-align:center}
+.vcol strong{display:block;font:650 17px/1.2 var(--serif);letter-spacing:-.02em;color:var(--ink);margin-bottom:2px}
+@keyframes crece{from{transform:scaleY(0)}}
+@media(max-width:560px){.vcols{gap:8px}.vbars span{flex-basis:34px}.vbars b{font-size:10.5px}.vbars{height:150px}}
+@media(prefers-reduced-motion:reduce){.pane,.chk input:checked,.vbars span::before{animation:none}.ddm,.bdot,.pill,.bnav a,.bnav button{transition:none}}
+@media(prefers-reduced-transparency:reduce){.top,.ddm,.bnav,.ddm.bsheet{-webkit-backdrop-filter:none;backdrop-filter:none}.top{background:var(--bg)}.ddm{background:var(--card)}.ddm.bsheet{background:#15363a}.bnav{background:light-dark(#fff,#0b0f10)}}
+@media(prefers-contrast:more){.top,.bnav,.ddm,.card,.day,.list{border:1px solid var(--ink)}}
 </style>
 </head>
 <body>
@@ -496,7 +551,7 @@ function dinero(){
  const mx=426;
  return `<section class="sec"><div class="w"><h2>Presupuesto <em>por persona</em></h2><p class="lead">El mismo plan contratado con MSC o por vuestra cuenta. Precios por libre de 2025-2026, a unas 11,5 coronas por euro.</p>
  <div class="big3"><div><strong>765 €</strong>Con MSC</div><div class="g"><strong>270 €</strong>Por libre</div><div class="g"><strong>~495 €</strong>de ahorro por persona; casi 1.000 € si sois dos</div></div>
- <div class="cmp">${cmp.map(c=>`<div class="row"><b>${c[0]}<br><span class="note" style="font:13px Manrope">${c[3]}</span></b><div class="bars"><span class="ms" style="width:max(${c[1]/mx*100}%,110px)">MSC ${c[1]} €</span><span class="li" style="width:max(${c[2]/mx*100}%,110px)">Por libre ~${c[2]} €</span></div></div>`).join('')}</div>
+ <figure class="vc"><figcaption class="vleg"><span><i class="ms"></i>Con MSC</span><span><i class="li"></i>Por libre</span></figcaption><div class="vcols">${cmp.map((c,i)=>`<div class="vcol" style="--i:${i}"><div class="vbars"><span class="ms" style="--h:${(c[1]/mx).toFixed(3)}"><b>${c[1]} €</b></span><span class="li" style="--h:${(c[2]/mx).toFixed(3)}"><b>~${c[2]} €</b></span></div><p><strong>${c[0]}</strong>${c[3]}</p></div>`).join('')}</div></figure>
  <p class="note" style="margin-top:22px">Hellesylt no aparece porque os recomiendo no hacer excursión allí.</p>${nextNav('dinero')}</div></section>`;
 }
 function consejos(){
@@ -541,7 +596,7 @@ const prep=()=>{const all=[...PREP,...PACK].flatMap(g=>g[1]),done=all.filter(i=>
  lists(PREP,'Qué hacer <em>y cuándo</em>','antes')+lists(PACK,'Qué llevar <em>en la maleta</em>','equipaje')+`<section class="sec"><div class="w"><p class="note">Las casillas se guardan en este navegador.</p>${nextNav('preparativos')}</div></section>`};
 const opin=()=>hero('geirangerfjord','Reseñas, foros y crónicas','Lo que dice la gente','Opiniones de quienes han hecho este itinerario en el MSC Euribia (seguramente vuestro barco; confirmadlo en la reserva) y en otros barcos por los mismos puertos.','',1)+
  `<section class="sec"><div class="w"><div class="say">${[['bien','Lo que más gusta'],['mal','De lo que se quejan'],['trucos','Trucos de a bordo']].map(s=>`<div class="col ${s[0]}"><h2>${s[1]}</h2>${SAY[s[0]].map(x=>`<article><h3>${esc(x[0])}</h3><p>${esc(x[1])}</p></article>`).join('')}</div>`).join('')}</div><p class="note">Resumen propio de reseñas de Cruise Critic, cruiseline.com, Fodor's, Fora y el foro de Los Viajeros (fuentes más abajo). Opiniones de pocas personas: tomadlas como pistas, no como verdades.</p></div></section>`;
-document.addEventListener('change',e=>{const c=e.target.closest('.chk input');if(!c)return;CHK[c.dataset.id]=c.checked;try{localStorage.setItem('crucero-check',JSON.stringify(CHK))}catch(x){}const all=[...document.querySelectorAll('.chk input')];const n=document.getElementById('cnt');if(n)n.textContent=all.filter(i=>i.checked).length+' / '+all.length});
+document.addEventListener('change',e=>{const c=e.target.closest('.chk input');if(!c)return;CHK[c.dataset.id]=c.checked;if(c.checked)navigator.vibrate?.(8);try{localStorage.setItem('crucero-check',JSON.stringify(CHK))}catch(x){}const all=[...document.querySelectorAll('.chk input')];const n=document.getElementById('cnt');if(n)n.textContent=all.filter(i=>i.checked).length+' / '+all.length});
 
 const view=k=>k==='opiniones'?opin()+consejos():k==='preparativos'?prep():k==='resumen'?resumen():k==='dinero'?dinero():port(k);
 const tabs=document.getElementById('tabs'),app=document.getElementById('app');
@@ -553,6 +608,7 @@ ddb.addEventListener('click',()=>dd(ddm.hidden));
 document.addEventListener('click',e=>{if(!ddm.hidden&&!e.target.closest('.dd'))dd(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ddm.hidden){dd(false);ddb.focus()}
  if(!ddm.hidden&&(e.key==='ArrowDown'||e.key==='ArrowUp')){e.preventDefault();const a=[...ddm.querySelectorAll('a')],i=a.indexOf(document.activeElement);a[(i+(e.key==='ArrowDown'?1:a.length-1))%a.length].focus()}});
+document.addEventListener('touchstart',()=>{},{passive:true});   // iOS solo pinta :active si hay un touchstart
 // barra inferior (móvil)
 const bnav=document.getElementById('bnav'),bdot=bnav.querySelector('.bdot'),bsheet=document.getElementById('bsheet'),bdias=document.getElementById('bdias');
 bsheet.innerHTML=ddm.innerHTML;
