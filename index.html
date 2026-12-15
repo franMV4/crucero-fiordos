@@ -171,6 +171,9 @@ em{font-family:var(--serif);font-style:italic;font-weight:500}p em{font-size:1.1
 .m3v button:hover,.m3z button:hover{background:#163a40d9}
 .m3v button[aria-pressed=true]{background:#fff;color:#0f2326;border-color:#fff}
 .m3v button:focus-visible,.m3z button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.m3c{position:absolute;left:16px;top:16px;max-width:calc(100% - 32px);padding:10px 16px 11px;border-radius:16px;background:#0b1d21b3;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid #ffffff2e;color:#e8f1f1;pointer-events:none}
+.m3c b{display:block;font:600 22px/1.1 var(--serif);color:#fff}.m3c span{font-size:13px;color:#bcd3d4}
+.m3v button[data-d]:not([data-d="0"])[aria-pressed=true]{background:#2ac76b;border-color:#2ac76b;color:#06241a}
 .m3z{position:absolute;right:16px;bottom:16px;display:flex;flex-direction:column;gap:8px}
 .m3z button{width:44px;height:44px;padding:0;border-radius:14px;font-size:21px;line-height:1}
 @media(max-width:760px){.m3{border-radius:20px;height:clamp(440px,70vh,620px)}.m3v{left:10px;right:64px;bottom:10px}.m3z{right:10px;bottom:10px}}
@@ -327,14 +330,14 @@ const KM=M3.km, A=M3.aspect;                       // 10 unidades de ancho = KM 
 const YM=10/(KM*1000);                                       // metros -> unidades; la exageración va en el shader
 const wx=u=>(u-.5)*10, wz=v=>(v-.5)*10*A;
 const PINS=[['Copenhague','Días 1 y 8',0,'d1'],['Geiranger','Día 3',2,'d3'],['Ålesund','Día 4',3,'d4','l'],['Flåm','Día 5',4,'d5'],['Kiel','Día 7',5,'d7'],['Hellesylt','Día 3',1,'d3','l']];
-// [botón, u, v, distancia, inclinación, giro]
-const VIEWS=[['Ruta completa',.54,.6,17.5,.74,-.55],['Geiranger',.5*(RUTA.ports[1][1]+RUTA.ports[2][1])+.004,.5*(RUTA.ports[1][2]+RUTA.ports[2][2]),1.35,.5,-1.75],
- ['Ålesund',RUTA.ports[3][1]+.016,RUTA.ports[3][2]+.01,1.9,.55,-2.45],['Flåm',RUTA.ports[4][1],RUTA.ports[4][2]-.012,1.3,.5,Math.PI],
- ['Kiel',RUTA.ports[5][1],RUTA.ports[5][2],3.2,.85,0],['Copenhague',RUTA.ports[0][1],RUTA.ports[0][2],3.2,.85,0]];
-const m3html=()=>`<section class="sec m3s"><div class="w"><h2>La ruta, <em>en relieve</em></h2><p class="lead">El relieve real de Dinamarca y Noruega, con la altura exagerada para que se aprecien las montañas (más de lejos, menos de cerca). Arrastrad para girar, acercad con Ctrl + rueda, pellizcando o con los botones + y −, o elegid un puerto.</p>
+// vista general: [botón, u, v, distancia, inclinación, giro]
+const VIEWS=[['Ruta completa',.54,.6,17.5,.74,-.55]];
+// tramos entre puertos (en el orden de RUTA.ports) con salida y llegada en horas desde el día 1 a las 00:00
+const LEGS=[[18,57],[57.75,60],[69,79],[89,103],[114,153],[163,176]];
+const m3html=()=>`<section class="sec m3s"><div class="w"><h2>La ruta, <em>en relieve</em></h2><p class="lead">El relieve real de Dinamarca y Noruega, con la altura exagerada para que se aprecien las montañas (más de lejos, menos de cerca). Arrastrad para girar, acercad con Ctrl + rueda, pellizcando o con los botones + y −, o elegid un día: lo que navega el barco ese día sale en verde.</p>
 <div class="m3" id="m3"><canvas role="img" aria-label="Mapa en 3D del recorrido: Copenhague, Hellesylt, Geiranger, Ålesund, Flåm, Kiel y vuelta a Copenhague"></canvas><div class="m3l">${PINS.map(p=>`<a class="pin" href="#${p[3]}"><i></i><span><b>${p[0]}</b>${p[1]}</span></a>`).join('')}</div>
 <div class="m3load">Cargando el relieve…</div><div class="m3h" aria-hidden="true">Usad Ctrl + rueda para acercar el mapa</div><div class="m3z"><button type="button" data-z="-1" aria-label="Acercar">+</button><button type="button" data-z="1" aria-label="Alejar">−</button></div>
-<div class="m3v" role="group" aria-label="Ir a">${VIEWS.map((v,i)=>`<button type="button" data-v="${i}" ${i?'':'aria-pressed="true"'}>${v[0]}</button>`).join('')}</div></div>
+<div class="m3c" aria-live="polite"><b></b><span></span></div><div class="m3v" role="group" aria-label="Ver"><button type="button" data-d="0" aria-pressed="true">Ruta completa</button>${days.map(d=>`<button type="button" data-d="${d.n}">Día ${d.n}</button>`).join('')}</div></div>
 <p class="note">Relieve: Terrain Tiles de Mapzen en AWS Open Data (SRTM, GMTED, ETOPO1 y Kartverket, entre otras). La línea es una ruta aproximada por mar; el barco que se mueve sobre ella es orientativo.</p></div></section>`;
 
 function mapa3d(){
@@ -356,8 +359,9 @@ function mapa3d(){
    vec2 e=min(uv,1.-uv);float k=mix(1.,smoothstep(0.,.05,min(e.x,e.y*${A.toFixed(3)})),G);
    o=vec4(mix(F,c,(1.-f*.9)*k),1.);}`);
  const L=prog(`in vec4 a;in vec2 b;uniform mat4 M;uniform float W;out float s;out float d;void main(){s=b.x;d=b.y;gl_Position=M*vec4(a.x+a.z*W,.004,a.y+a.w*W,1.);}`,
-  `in float s;in float d;uniform float t,al,sp;out vec4 o;void main(){float e=1.-smoothstep(.55,1.,abs(d));float q=fract(s/sp-t);
-   float g=smoothstep(.82,.97,q)*(1.-smoothstep(.97,1.,q));o=vec4(mix(vec3(.85,.27,.19),vec3(1.,.93,.82),g),e*al);}`);
+  `in float s;in float d;uniform float t,al,sp,Q;uniform vec2 G;out vec4 o;void main(){float e=1.-smoothstep(.55,1.,abs(d));float q=fract(s/sp-t);
+   float g=smoothstep(.82,.97,q)*(1.-smoothstep(.97,1.,q));bool on=s>=G.x&&s<=G.y;if(Q>.5!=on&&G.y>=0.)discard;vec3 c=on?vec3(.16,.78,.42):vec3(.85,.27,.19);float k=G.y<0.||on?1.:.55;
+   o=vec4(mix(c,vec3(1.,.97,.86),g),e*al*k);}`);
  const P=prog(`uniform mat4 M;uniform vec3 X;uniform float Z;void main(){gl_Position=M*vec4(X,1.);gl_PointSize=Z;}`,
   `out vec4 o;void main(){float r=length(gl_PointCoord-.5)*2.;if(r>1.)discard;vec3 c=r<.45?vec3(1.):vec3(.85,.27,.19);o=vec4(c,(1.-smoothstep(.85,1.,r)));}`);
 
@@ -406,9 +410,22 @@ function mapa3d(){
  const proj=p=>{const m=MVP,x=m[0]*p[0]+m[4]*p[1]+m[8]*p[2]+m[12],y=m[1]*p[0]+m[5]*p[1]+m[9]*p[2]+m[13],w=m[3]*p[0]+m[7]*p[1]+m[11]*p[2]+m[15];
   return w<=0?null:[(x/w*.5+.5)*cv.clientWidth,(.5-y/w*.5)*cv.clientHeight]};
  const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
- function go(i){const v=i?VIEWS[i]:ov(),a={...cam};let dy=v[5]-a.y;dy=Math.atan2(Math.sin(dy),Math.cos(dy));
-  const b={u:v[1],v:v[2],d:v[3],p:v[4],y:a.y+dy};fly=reduce?null:{a,b,t0:performance.now(),T:1700};if(reduce)Object.assign(cam,b);
-  box.querySelectorAll('.m3v button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v==i))}
+ // ---- días: qué tramo navega el barco cada día (a velocidad constante dentro de cada tramo)
+ const pidx=[];{let from=0;for(const q of RUTA.ports){const x=wx(q[1]),z=wz(q[2]);let best=from,bd=1e9;for(let i=from;i<pts.length;i++){const dd=Math.hypot(pts[i][0]-x,pts[i][1]-z);if(dd<bd){bd=dd;best=i}if(bd<1e-6)break}pidx.push(best);from=best}}
+ const dayRange=n=>{let a=null,b=null;LEGS.forEach(([ts,te],i)=>{const s0=cum[pidx[i]],s1=cum[pidx[i+1]],f0=Math.max(0,(24*(n-1)-ts)/(te-ts)),f1=Math.min(1,(24*n-ts)/(te-ts));
+  if(f1<=f0)return;const x=s0+(s1-s0)*f0,y=s0+(s1-s0)*f1;a=a===null?x:Math.min(a,x);b=b===null?y:Math.max(b,y)});return a===null?null:[a,b]};
+ const kmOf=l=>Math.round(l*KM/10/10)*10;
+ let SEL=null;const cap=box.querySelector('.m3c');
+ function caption(n){const d=days[n-1];cap.querySelector('b').textContent=n?`Día ${n} · ${d.p}`:'Ruta completa';
+  cap.querySelector('span').textContent=n?`${d.f} · ${SEL?`unos ${kmOf(SEL[1]-SEL[0]).toLocaleString('es-ES')} km navegando`:'en puerto'}`:`8 días · unos ${kmOf(cum.at(-1)).toLocaleString('es-ES')} km por mar`}
+ function goDay(n){SEL=n?dayRange(n):null;caption(n);box.querySelectorAll('.m3v button').forEach(x=>{x.setAttribute('aria-pressed',x.dataset.d==n);if(x.dataset.d==n){const r=x.parentElement;r.scrollTo({left:x.offsetLeft-r.clientWidth/2+x.offsetWidth/2,behavior:'smooth'})}});
+  if(!n||!SEL)return go(0);
+  let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;for(let i=0;i<pts.length;i++)if(cum[i]>=SEL[0]&&cum[i]<=SEL[1]){const[x,z]=pts[i];x0=Math.min(x0,x);x1=Math.max(x1,x);z0=Math.min(z0,z);z1=Math.max(z1,z)}
+  const asp=cv.clientWidth/cv.clientHeight,tall=asp<.9,ext=Math.max((x1-x0)/asp,z1-z0);   // ponytail: encuadre a ojo, sin proyectar la caja
+  go(0,['',((x0+x1)/2)/10+.5,((z0+z1)/2+ext*.08)/(10*A)+.5,Math.max(1.6,ext*(tall?1.7:2.1)),1.0,tall?-.1:-.55])}
+ function go(i,view){const v=view||ov(),a={...cam};let dy=v[5]-a.y;dy=Math.atan2(Math.sin(dy),Math.cos(dy));
+  const b={u:v[1],v:v[2],d:v[3],p:v[4],y:a.y+dy};fly=reduce?null:{a,b,t0:performance.now(),T:1700};if(reduce)Object.assign(cam,b);}
+
 
  // ---- controles
  const ptr=new Map();let pinch=0;
@@ -427,7 +444,7 @@ function mapa3d(){
  cv.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey){hint.classList.add('on');clearTimeout(ht);ht=setTimeout(()=>hint.classList.remove('on'),1400);return}
   e.preventDefault();hint.classList.remove('on');fly=null;cam.d*=Math.exp(e.deltaY*.0012);clampCam()},{passive:false});
  box.querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>{fly=null;cam.d*=b.dataset.z>0?1.5:1/1.5;clampCam()});
- box.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>go(+b.dataset.v));
+ box.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>goDay(+b.dataset.d));caption(0);
 
  // ---- dibujo
  const pins=[...box.querySelectorAll('.pin')];
@@ -443,10 +460,11 @@ function mapa3d(){
   gl.enable(gl.DEPTH_TEST);gl.disable(gl.BLEND);gl.useProgram(T.p);gl.uniformMatrix4fv(T.U.M,false,MVP);gl.uniform3fv(T.U.C,EYE);gl.uniform3fv(T.U.F,FOG);gl.uniform1f(T.U.E,cam.d);{const k=Math.min(1,Math.max(0,(cam.d-1.2)/12.8));gl.uniform1f(T.U.Y,2.4+3.6*k*k*(3-2*k))}
   for(const m of meshes){gl.bindVertexArray(m.va);gl.bindTexture(gl.TEXTURE_2D,m.t);gl.uniform4fv(T.U.B,m.B);gl.uniform4fv(T.U.R,m.R);gl.uniform1f(T.U.G,m.G);gl.drawElements(gl.TRIANGLES,m.n,gl.UNSIGNED_INT,0)}
   const t=reduce?0:now/1000;gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.useProgram(L.p);gl.bindVertexArray(rva);
-  gl.uniformMatrix4fv(L.U.M,false,MVP);gl.uniform1f(L.U.W,cam.d*.0024*(900/Math.max(cv.clientHeight,300)));gl.uniform1f(L.U.t,t*.35);gl.uniform1f(L.U.sp,cam.d*.22);
-  gl.depthMask(false);gl.disable(gl.DEPTH_TEST);gl.uniform1f(L.U.al,.32);gl.drawArrays(gl.TRIANGLE_STRIP,0,pts.length*2);
-  gl.enable(gl.DEPTH_TEST);gl.uniform1f(L.U.al,1);gl.drawArrays(gl.TRIANGLE_STRIP,0,pts.length*2);gl.depthMask(true);
-  const ship=along(reduce?cum.at(-1)*.3:t*cum.at(-1)/70);gl.disable(gl.DEPTH_TEST);gl.useProgram(P.p);gl.uniformMatrix4fv(P.U.M,false,MVP);gl.uniform3fv(P.U.X,ship);gl.uniform1f(P.U.Z,15*r);gl.drawArrays(gl.POINTS,0,1);
+  gl.uniformMatrix4fv(L.U.M,false,MVP);gl.uniform1f(L.U.W,cam.d*.0024*(900/Math.max(cv.clientHeight,300)));gl.uniform1f(L.U.t,t*.35);gl.uniform1f(L.U.sp,cam.d*.22);gl.uniform2fv(L.U.G,SEL||[-1,-1]);
+  gl.depthMask(false);for(const q of [0,1]){gl.uniform1f(L.U.Q,q);   // el tramo del día, encima del resto
+   gl.disable(gl.DEPTH_TEST);gl.uniform1f(L.U.al,.32);gl.drawArrays(gl.TRIANGLE_STRIP,0,pts.length*2);
+   gl.enable(gl.DEPTH_TEST);gl.uniform1f(L.U.al,1);gl.drawArrays(gl.TRIANGLE_STRIP,0,pts.length*2)}gl.depthMask(true);
+  const v0=t*cum.at(-1)/70,ship=along(SEL?SEL[0]+(reduce?(SEL[1]-SEL[0])/2:v0%Math.max(SEL[1]-SEL[0],1e-3)):reduce?cum.at(-1)*.3:v0);gl.disable(gl.DEPTH_TEST);gl.useProgram(P.p);gl.uniformMatrix4fv(P.U.M,false,MVP);gl.uniform3fv(P.U.X,ship);gl.uniform1f(P.U.Z,15*r);gl.drawArrays(gl.POINTS,0,1);
   const shown=[];
   PINS.forEach((p,i)=>{const q=RUTA.ports[p[2]],s=proj([wx(q[1]),.004,wz(q[2])]),el=pins[i];
    if(!s||s[0]<8||s[1]<34||s[0]>cv.clientWidth-8||s[1]>cv.clientHeight-70){el.hidden=true;return}el.hidden=false;
