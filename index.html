@@ -464,9 +464,10 @@ const ports={
    ['KIE20T','Panorámica de Kiel','kiel',69,'2 h',4,'Kiel no da para tanto.']]},
  d8:{tab:'Desembarque',day:'Día 8 · Domingo 29 de agosto',name:'Copenhague',img:'copenhague',chips:['Llegada 08:00','Desembarque por grupos'],
   title:'Depende de la hora del vuelo',
-  txt:['Con un vuelo <b>por la tarde</b>, la panorámica de MSC (81 €, 4 h) es práctica: os lleváis las maletas en el bus, veis la ciudad y os dejan en el aeropuerto o en el centro. Confirmadlo al reservar.','Con un vuelo <b>antes de las 13:00</b>, desembarcad pronto e id directos al aeropuerto.'],
-  tl:[['08:00','Llegada'],['08:30','Desembarque por grupos de color'],['—','Según el vuelo: excursión con maletas o aeropuerto',1]],
-  ex:[['COP23D','Copenhague y sus lugares símbolo','sirenita',81,'4 h',6,'Solo compensa por llevar las maletas y tener el traslado resuelto.']]}
+  txt:['Las maletas <b>os las bajan gratis</b>: la última noche las dejáis fuera del camarote y por la mañana las recogéis en la terminal. La panorámica de MSC (81 €, 4 h) solo os ahorra cargar con ellas y el traslado; para los 6 son unos 490 €.','Con un vuelo <b>antes de las 13:00</b>, desembarcad pronto e id directos al aeropuerto. Con un vuelo <b>por la tarde</b>, mejor por libre: sale por unos 20–30 € por persona.'],
+  libre:['<b>Taxi grande al aeropuerto:</b> los hay de 7–8 plazas (se piden por app o en la parada de la terminal). Unos 20–25 minutos y unos 500–600 DKK (70–80 €) para los 6, unos 13 € por persona. Dos taxis normales salen parecido.','<b>Vuelo por la tarde:</b> en el aeropuerto, maletas a la consigna (o facturad pronto si la aerolínea os deja), metro al centro en 15 minutos (~5 €), paseo por Nyhavn y vuelta.','<b>Otra opción:</b> taxi al centro y maletas en las taquillas de la estación central o con Bounce o Radical Storage (unos 5–8 € por maleta y día). Encaja con el tour de Shore2Shore de 39 €.','<b>Desembarque autónomo:</b> si bajáis vosotros con vuestras maletas, gratis y sois los primeros en salir; esa noche no las dejáis fuera.','Precios aproximados de 2025–2026: confirmadlos más cerca del viaje.'],
+  tl:[['08:00','Llegada'],['08:30','Desembarque por grupos de color y recogida de maletas'],['09:00','Taxi grande al aeropuerto'],['—','Según el vuelo: facturar, o consigna + metro al centro',1]],
+  ex:[['COP23D','Copenhague y sus lugares símbolo','sirenita',81,'4 h',6,'Solo compensa por llevar las maletas y tener el traslado resuelto. Por libre os sale por unos 20–30 €.']]}
 };
 
 const order=['resumen','d1','d3','d4','d5','d7','d8','preparativos','dinero','opiniones'];
@@ -822,7 +823,7 @@ const LIB={
  KIEBK1:['~15 €','https://www.sprottenflotte.de',1,'Kiel tiene bicis de alquiler por la ciudad, la SprottenFlotte.','Sí.'],
  KIEBK2:['~25 €','https://www.sprottenflotte.de',1,'Bicis y e-bikes de alquiler por la ciudad, la SprottenFlotte.','Sí.'],
  KIE20T:['~5 €',g('Kiel Hauptbahnhof'),1,'El centro de Kiel se ve en bus urbano y andando.','Sí.'],
- COP23D:['~5 € en metro','https://intl.m.dk',2,'Mucho más barato, pero vais cargando con las maletas.','Depende de la hora del vuelo.']
+ COP23D:['~20–30 €','https://intl.m.dk',1,'Taxi grande al aeropuerto (~13 € por persona entre 6), consigna para las maletas y metro al centro (~5 €).','Sí, si el vuelo es por la tarde.']
 };
 // ---- excursiones de Shore2Shore (agencia española) que encajan con los horarios del barco: [código, nombre, foto, precio, duración, nota, texto, web, ¿da tiempo?]
 const S2S={
